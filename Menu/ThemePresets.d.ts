@@ -62,8 +62,8 @@ declare namespace MenuSDK {
 		GlowStrength?: number
 	}
 	/**
-	 * The seeds of the "Default" preset. A stored theme whose blur or opacity is not a finite number
-	 * takes theirs.
+	 * The seeds of the theme a fresh menu wears and a reset puts back, the "Default Blur" preset. A
+	 * stored theme whose blur or opacity is not a finite number takes theirs.
 	 */
 	const DefaultSeeds: IThemeSeeds
 	/** The accent every theme starts from. */
