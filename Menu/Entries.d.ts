@@ -244,6 +244,16 @@ declare namespace MenuSDK {
 		readonly values: readonly string[]
 	}
 	/**
+	 * Why a step of a {@link SequenceSource} does not go where it is dragged: the step in its way, and
+	 * what to say about it.
+	 */
+	interface SequenceRefusal {
+		/** The step in the way, as an image value an image selector takes: pictured before the words. */
+		readonly value: string
+		/** What keeps the dragged step from going on; translated. */
+		readonly text: string
+	}
+	/**
 	 * The tabs of image sequences, such as a spell combo or a build order per tab, that a
 	 * {@link NodeEntry.sequences} row draws and edits, one tab in use. The row keeps none of it: it
 	 * reads the source every time it draws and hands every edit back, so the script stores the
@@ -264,6 +274,13 @@ declare namespace MenuSDK {
 		Add(tab: number, value: string): void
 		/** Moves step `from` of tab `tab` to where its step `to` stands, or leaves it if it may not. */
 		Move(tab: number, from: number, to: number): void
+		/**
+		 * Why step `from` of tab `tab` does not go where its step `to` stands; `undefined` when it
+		 * does. Asked while a step is dragged and stays short of where the hand has it, and shown in a
+		 * chip over the slot it stands in until it moves on or is let go. A source without it says
+		 * nothing.
+		 */
+		Refusal?(tab: number, from: number, to: number): Nullable<SequenceRefusal>
 		/** Takes step `step` of tab `tab` out. */
 		Remove(tab: number, step: number): void
 		/** Takes every step of tab `tab` out. */

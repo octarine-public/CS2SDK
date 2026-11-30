@@ -29,6 +29,8 @@ declare namespace MenuSDK {
 		readonly Slide: 180
 		/** An element fading in or out. */
 		readonly Fade: 200
+		/** The steps of a sequence row closing up over the place of one taken out. */
+		readonly CloseUp: 90
 		/** A dropped tile settling into its slot. */
 		readonly Reveal: 300
 		/** The window moving between pages, and a sub-panel sliding in. */
@@ -182,11 +184,12 @@ declare namespace MenuSDK {
 	 * Slides an element back from an offset to where the layout already stands it. The move is a
 	 * transform, so nothing around it is laid out again and the element travels at whatever precision
 	 * the compositor has rather than in whole pixels. `pinned` is the element doing something else
-	 * with its transform - a tile being dragged writes its own and must not be written over.
+	 * with its transform - a tile being dragged writes its own and must not be written over. The slide
+	 * takes {@link Duration.Fade} unless the call names another duration.
 	 */
 	function useGlide(element: {
 		current: Nullable<HTMLElement>
 	}, pinned?: {
 		current?: boolean
-	}): (dx: number, dy: number) => void
+	}): (dx: number, dy: number, duration?: number) => void
 }
