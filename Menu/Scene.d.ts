@@ -279,8 +279,8 @@ declare namespace MenuSDK {
 		 * usually says so before there is a scene to say it to.
 		 */
 		public SetActive(active: boolean): void
-		/** Shows the studio background and reflective floor when supported by the host. */
-		public SetPreviewStudio(enabled: boolean): void
+		/** Shows the studio background and reflective floor when supported by the host. Pass `groundModel` to rest the rotated model on the floor. */
+		public SetPreviewStudio(enabled: boolean, groundModel?: boolean): void
 		/** Orbits the camera around its current target, in degrees. */
 		public SetCameraOrbit(yaw: number, pitch: number): void
 		/**
