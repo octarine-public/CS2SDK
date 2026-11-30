@@ -1,10 +1,17 @@
 // AUTO-GENERATED - do not edit.
-/** A tunable numeric parameter of a layer. The menu turns these into sliders. */
+/**
+ * A tunable parameter of a layer: a number a menu shows as a slider, or a colour it shows as a
+ * colour picker ({@link ChamsParam.color}). Either way its value is one number.
+ */
 interface ChamsParam {
 	/** the shader parameter it writes, e.g. "g_flFresnelExponent" */
 	key: string
 	/** label shown in the menu */
 	label: string
+	/** Menu label when the saved name must remain unchanged. */
+	displayLabel?: string
+	/** Optional category shown by material editors. */
+	category?: string
 	/** Explains the visible result of changing this parameter. */
 	tooltip: string
 	/**
@@ -12,6 +19,8 @@ interface ChamsParam {
 	 * another.
 	 */
 	value: number
+	/** Default for materials drawn on player models, when different from value. */
+	playerValue?: number
 	/** Lowest value its slider offers. {@link CChamsCatalog.LayerMaterial} does not clamp to it. */
 	min: number
 	/** Highest value its slider offers, likewise not clamped to. */
@@ -20,6 +29,11 @@ interface ChamsParam {
 	precision?: number
 	/** the glyph its slider carries, for a parameter whose own icon says more than a slider */
 	icon?: string
+	/**
+	 * Marks a colour: its value is `0xRRGGBB`, its range the whole of that, and the shader takes
+	 * it as a vector - {@link CChamsCatalog.MaterialValue} turns the one into the other.
+	 */
+	color?: boolean
 }
 /** One draw of a style. Layers are drawn in the order they are declared. */
 interface ChamsLayerDef {
@@ -39,6 +53,12 @@ interface ChamsLayerDef {
 	 * where it writes no depth.
 	 */
 	depthOnly?: boolean
+	/**
+	 * Marks a layer whose shader refracts the scene behind it. A script that draws the style on an
+	 * entity flags it in `visibleSceneCopy` of `ChamsSDK.SetStyle` and keeps it out of the
+	 * through-wall layers, which get no copy of the frame to read.
+	 */
+	sceneCopy?: boolean
 }
 /** A chams look: the layers it draws, in order, under the name the menu lists it by. */
 interface ChamsStyleDef {
@@ -83,12 +103,33 @@ interface ChamsLayerOptions {
  * instance.SetSubmeshMaterial(0, 0, material)
  */
 declare class CChamsCatalog {
+	/** The current material copied by an editor. Colours use 0xRRGGBB and parameters use shader keys. */
+	public readonly Clipboard: NamedBuffer<{
+		style: string
+		color: number
+		params: Readonly<Record<string, number>>
+	}>
+	/** Theme-tinted icon for a material name, including the Off option. */
+	public MaterialIcon(name: string): string
+	/** Category for a parameter, independent of its display label and saved key. */
+	public ParamCategory(param: ChamsParam): string
+	/** Display order for material parameter categories. */
+	public CategoryOrder(category: string): number
+	/** Display order within a parameter category. */
+	public ParamOrder(param: ChamsParam): number
 	/** Every style, in the order a menu lists them. */
 	public get Styles(): readonly ChamsStyleDef[]
 	/** The styles' names, index for index with {@link Styles}. */
 	public readonly Names: readonly string[]
 	/** The g_vColorTint a layer declares, or white where it declares none. */
 	public LayerTint(layer: ChamsLayerDef): [number, number, number, number]
+	/**
+	 * A parameter's value as the material takes it: the number itself, or for a colour
+	 * ({@link ChamsParam.color}) its `0xRRGGBB` as four components.
+	 * @example
+	 * ChamsSDK.SetMaterialParam(material, param.key, ChamsCatalog.MaterialValue(param, value))
+	 */
+	public MaterialValue(param: ChamsParam, value: number): number | [number, number, number, number]
 	/**
 	 * One layer of a style as inline KV3. The same options always give the same text, and the
 	 * game keys a material by the hash of its text, so a value that moves every frame belongs in

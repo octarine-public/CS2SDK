@@ -62,6 +62,9 @@ declare namespace MenuSDK {
 		set IsHidden(value: boolean)
 		/** The name the control was created with, as the script gave it. */
 		get Name(): string
+		/** The label shown on the row; changing it does not change the saved configuration key. */
+		get DisplayName(): string
+		set DisplayName(value: string)
 		/** The hint shown with the control; `undefined` for none. */
 		get Hint(): Nullable<MenuHint>
 		set Hint(value: Nullable<MenuHint>)
@@ -535,10 +538,11 @@ declare namespace MenuSDK {
 		/**
 		 * Rides an image on each option, given in the order the options were, so a list of things with
 		 * faces is picked from by the face. An option whose entry is empty keeps its name alone.
+		 * Pass `true` for `glyphs` to tint monochrome icons with the theme's text colour.
 		 * @example
 		 * hero.SetOptionIcons(names.map(name => `${PathData.HeroIconsPath}/${name}_png.vtex_c`))
 		 */
-		public SetOptionIcons(icons: readonly string[]): Dropdown
+		public SetOptionIcons(icons: readonly string[], glyphs?: boolean): Dropdown
 		/** The images riding the options, or nothing where the list is names alone. */
 		public get optionIcons(): string[]
 		/**
@@ -1697,6 +1701,8 @@ declare namespace MenuSDK {
 	type AnyLogic = LogicHandle<DrivenValue>
 	/** A new handle over `entry`, of the class its kind calls for. */
 	function WrapEntry(entry: Entry): AnyHandle
-	/** The root of the menu tree; a node added to it is a tab. */
+	/** Creates a node outside the saved menu tree, for controls bound to another store. */
+	function CreateDetachedNode(name: string): Node
+	/** The root of the menu tree. Each node added directly to it becomes a tab. */
 	const Menu: Node
 }

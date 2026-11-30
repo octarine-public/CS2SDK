@@ -15,14 +15,16 @@ interface CChams {
 	/**
 	 * Declares style `style`: up to four materials drawn over a mesh in order, `visible` where the
 	 * entity stands in front of the world and `invisible` where it is behind it. A color list tints
-	 * the layer at the same place, an entry left undefined taking the entity's color.
-	 * `keepOriginal` draws the entity's own material under the layers; `visiblePriorities` orders
-	 * the visible layers of every entity, lowest first. Call it when materials are built, not per
-	 * frame.
+	 * the layer at the same place, an undefined entry taking the entity's color. `keepOriginal`
+	 * draws the entity's own material under the layers; `visiblePriorities` orders the visible
+	 * layers of every entity, lowest first; `visibleSceneCopy` flags those that refract the scene,
+	 * which then draw over a fresh copy of the frame. Call it when materials are built, not per frame.
 	 * @example
 	 * ChamsSDK.SetStyle(style, [flat], [flat], undefined, undefined, true)
+	 * @example
+	 * ChamsSDK.SetStyle(style, [glass], [], undefined, undefined, false, undefined, [true])
 	 */
-	SetStyle(style: number, visible: number[], invisible: number[], visibleColors?: Nullable<number>[], invisibleColors?: Nullable<number>[], keepOriginal?: boolean, visiblePriorities?: number[]): void
+	SetStyle(style: number, visible: number[], invisible: number[], visibleColors?: Nullable<number>[], invisibleColors?: Nullable<number>[], keepOriginal?: boolean, visiblePriorities?: number[], visibleSceneCopy?: boolean[]): void
 	/**
 	 * Writes `value` into parameter `name` of a built material, a number to all four components. It
 	 * lands on the next frame. False when the material is not built yet or has no such parameter.

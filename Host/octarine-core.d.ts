@@ -105,6 +105,10 @@ interface GFXModel {
  * the UI shows by {@link GFXScene.GetTextureId}. `GFXSDK.CreateScene` makes it.
  */
 interface GFXScene {
+	/** Draws a studio background and reflective floor in the scene. */
+	SetPreviewStudio?(enabled: boolean): void
+	/** Requests scene antialiasing. When enabled, SetSize takes presentation dimensions; unsupported paths fall back to supersampling. */
+	SetSmaaEnabled?(enabled: boolean): void
 	/**
 	 * Adds an instance to the scene, bound to `model` when one is given. Without a model it draws
 	 * nothing until {@link GFXInstance.SetModel} binds one.

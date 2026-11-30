@@ -46,6 +46,8 @@ declare namespace MenuSDK {
 	 * again once the host can.
 	 */
 	function MeasureTextDp(text: string, sizeDp: number, weight?: number, role?: EFontRole): [number, number]
+	/** Width and height in dp, or `undefined` while measurement is pending. Hosts without text measurement use an estimate. */
+	function MeasureTextDpReady(text: string, sizeDp: number, weight?: number, role?: EFontRole): [number, number] | undefined
 	/**
 	 * The width and height `text` lays out at in `family`, at a `sizePx` already in screen pixels:
 	 * the font scale is not applied, the font weight setting is. Made for drawing redone every frame:

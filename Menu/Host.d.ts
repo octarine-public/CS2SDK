@@ -1,5 +1,14 @@
 // AUTO-GENERATED - do not edit.
 declare namespace MenuSDK {
+	/** Buttons and screen regions an input listener may consume. */
+	interface MenuInputClaims {
+		/** Claims every key or mouse button carried by the event. */
+		All(): void
+		/** Claims presses of the given virtual-key code, including mouse button codes. */
+		Key(code: number): void
+		/** Claims mouse presses inside the rectangle, including its edges, in screen pixels. */
+		Rect(left: number, top: number, right: number, bottom: number): void
+	}
 	/** What a game gives the menu, every field optional; it is handed over with {@link AttachHost}. */
 	interface MenuHost {
 		/**
@@ -34,7 +43,7 @@ declare namespace MenuSDK {
 		 * {@link MenuHost.onKeyUp}. `claims` names the keys `handler` can answer `true` to until the
 		 * next frame, for a host that waits for the menu only on those.
 		 */
-		readonly onKeyDown?: (handler: (code: number) => boolean, claims: (claims: IInputClaims) => void) => void
+		readonly onKeyDown?: (handler: (code: number) => boolean, claims: (claims: MenuInputClaims) => void) => void
 		/** {@link MenuHost.onKeyDown} for the key's release. */
 		readonly onKeyUp?: (handler: (code: number) => boolean) => void
 		/**
@@ -43,7 +52,7 @@ declare namespace MenuSDK {
 		 * answers `true`. `claims` names the buttons and the ground `handler` can answer `true` on
 		 * until the next frame.
 		 */
-		readonly onMouseDown?: (handler: (code: number) => boolean, claims: (claims: IInputClaims) => void) => void
+		readonly onMouseDown?: (handler: (code: number) => boolean, claims: (claims: MenuInputClaims) => void) => void
 		/** {@link MenuHost.onMouseDown} for the button's release. */
 		readonly onMouseUp?: (handler: (code: number) => boolean) => void
 		/**

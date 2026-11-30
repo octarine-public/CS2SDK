@@ -90,6 +90,8 @@ declare namespace MenuSDK {
 		 * and the config stores the entry under it.
 		 */
 		readonly name: string
+		/** An alternative label shown for the entry, translated; the config still uses its name. */
+		displayName?: string
 		/** The node the entry was created in; `undefined` for the menu's root. */
 		readonly parent: Nullable<NodeEntry>
 		/**
@@ -210,6 +212,12 @@ declare namespace MenuSDK {
 	 * as editable as any other.
 	 */
 	function IsEntryInert(entry: Entry): boolean
+	/**
+	 * Whether an owner or Safe mode locks this entry, directly or through an ancestor, page gate
+	 * or header control. Locked rows stop taking clicks, hotkeys and rules; ordinary gate muting
+	 * leaves editing available. Only a Safe mode lock offers to disable Safe mode.
+	 */
+	function IsEntryLocked(entry: Entry): boolean
 	/**
 	 * A filter button under a node's list of pages: a click hides or shows the pages of its group.
 	 * A node lists its buttons in {@link NodeEntry.filterGroups}.
@@ -813,6 +821,8 @@ declare namespace MenuSDK {
 		 * Set through {@link Dropdown.SetOptionIcons}.
 		 */
 		icons?: string[]
+		/** Whether the option images are theme-tinted glyphs. */
+		iconGlyphs?: boolean
 		/** How the options are offered; a list when unset. */
 		layout?: DropdownLayout
 		/**

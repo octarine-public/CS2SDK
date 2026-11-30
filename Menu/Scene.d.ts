@@ -233,6 +233,8 @@ declare namespace MenuSDK {
 		 * would otherwise get its stock materials back with nothing here noticing.
 		 */
 		public SetOverrideMaterial(material: Nullable<string>): void
+		/** Sets the per-instance sRGB tint used by the model's native materials. */
+		public SetTint(color: number): void
 		/**
 		 * Keeps the model's own look drawn under the override material, the way a chams style that keeps
 		 * the original does in game. Held like the material itself, so a model that reloads keeps it;
@@ -277,6 +279,10 @@ declare namespace MenuSDK {
 		 * usually says so before there is a scene to say it to.
 		 */
 		public SetActive(active: boolean): void
+		/** Shows the studio background and reflective floor when supported by the host. */
+		public SetPreviewStudio(enabled: boolean): void
+		/** Orbits the camera around its current target, in degrees. */
+		public SetCameraOrbit(yaw: number, pitch: number): void
 		/**
 		 * Turns the model on its stage, in degrees. Held as well as applied, because the model
 		 * reloads out from under the pose and a page poses the stage before its model is up.
@@ -309,5 +315,22 @@ declare namespace MenuSDK {
 		 * of its as a loose file beside it, and no search of the model can find them.
 		 */
 		public SetModel(path: Nullable<string>, clip?: string): void
+	}
+	/** Tracks a pointer-driven camera orbit with inertial motion. Angles are in degrees. */
+	class COrbitDrag {
+		/** Horizontal orbit in degrees. */
+		public yaw: number
+		/** Vertical orbit in degrees. */
+		public pitch: number
+		/** Begins a drag at screen coordinates and the current time in milliseconds. */
+		public Begin(x: number, y: number, now: number): void
+		/** Releases the pointer while retaining the orbit's momentum. */
+		public End(): void
+		/** Stops motion and resets the orbit to its starting angles. */
+		public Reset(): void
+		/** Stops the drag and momentum, retaining the current angles. */
+		public Stop(): void
+		/** Advances the orbit; returns true when the camera angles changed. */
+		public Tick(x: number, y: number, now: number, pointerDown: boolean): boolean
 	}
 }

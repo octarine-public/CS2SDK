@@ -290,7 +290,7 @@ declare namespace MenuSDK {
 	 * 	}
 	 * )
 	 */
-	function OnPanelPress(listener: (key: VMouseKeys) => unknown, extra?: (claims: IInputClaims) => void, priority?: number): void
+	function OnPanelPress(listener: (key: VMouseKeys) => unknown, extra?: (claims: MenuInputClaims) => void, priority?: number): void
 	/**
 	 * Hooks `listener` to every key press as one that keeps only the keys `claims` names, by their
 	 * virtual-key codes. As with {@link OnPanelPress}, the game then waits for the scripts on those
@@ -308,5 +308,5 @@ declare namespace MenuSDK {
 	 * 	}
 	 * )
 	 */
-	function OnKeyPress(listener: (key: VKeys) => unknown, claims: (claims: IInputClaims) => void, priority?: number): void
+	function OnKeyPress(listener: (key: VKeys) => unknown, claims: (claims: MenuInputClaims) => void, priority?: number): void
 }

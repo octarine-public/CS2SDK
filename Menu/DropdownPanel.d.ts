@@ -25,6 +25,8 @@ declare namespace MenuSDK {
 	function OpenDropdown(entry: PanelEntry, anchor: ScreenRect): void
 	/** How {@link OpenOptionPicker} behaves beyond picking. */
 	interface IOptionPickerOptions {
+		/** The edge of the anchor the list aligns to. Defaults to the right edge. */
+		readonly align?: "left" | "right"
 		/**
 		 * A wheel turn over the open list picks the next or the previous option and keeps the list
 		 * open, handing each step to `pick` as a click would.

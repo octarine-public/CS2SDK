@@ -132,6 +132,8 @@ declare namespace MenuSDK {
 		entry: DropdownEntry
 		divider: boolean
 		nested?: boolean
+		/** Shows the selected value and its swatches across the row, without the entry label. */
+		valueOnly?: boolean
 	}): React.ReactElement
 	/**
 	 * The preset selector's bare dropdown chip, for the window's top bar: no row and no label,

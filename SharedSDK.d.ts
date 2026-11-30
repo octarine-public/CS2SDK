@@ -91,6 +91,11 @@ declare const SharedSDK: {
 	 * if (area.Radius <= ability.Radius) { ... }
 	 */
 	MinimalEnclosingCircle(points: readonly Vector2[]): Circle2D
+	/** A session-local exchange slot shared by packages using the same name and value type. */
+	readonly NamedBuffer: {
+		new <T>(name: string): NamedBuffer<T>
+		readonly prototype: NamedBuffer<any>
+	}
 	/**
 	 * The error `fetch` rejects with and a socket's `error` event carries.
 	 * @example

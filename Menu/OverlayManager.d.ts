@@ -73,12 +73,12 @@ declare namespace MenuSDK {
 		 * @example
 		 * InputManager.DeclareClaims(listener, claims => OverlayManager.DeclareGround(claims))
 		 */
-		DeclareGround(claims: IInputClaims): void
+		DeclareGround(claims: MenuInputClaims): void
 		/**
 		 * Names, to `InputManager.DeclareClaims`, the keys {@link NudgeKey} takes right now: the
 		 * arrows while a panel is being dragged, none otherwise.
 		 */
-		DeclareNudgeKeys(claims: IInputClaims): void
+		DeclareNudgeKeys(claims: MenuInputClaims): void
 		/**
 		 * Records that the panel was drawn at `now`, a time in ms on the clock `hrtime()` reads, which
 		 * keeps it taking clicks and snapping for the next 250 ms.
