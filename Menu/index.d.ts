@@ -358,7 +358,8 @@ declare namespace MenuSDK {
 	/**
 	 * The image at `path`, `size` dp square (16 by default) unless `width` or `height` say otherwise,
 	 * coloured by `tint`, with `round` dp corners. A raster image is resampled to its on-screen pixel
-	 * size where the host can do it; an empty `path` renders nothing.
+	 * size where the host can do it, cut to `region` of the file first when one is given; an empty
+	 * `path` renders nothing.
 	 */
 	function Icon(props: {
 		path: string
@@ -367,6 +368,7 @@ declare namespace MenuSDK {
 		height?: number
 		tint?: StyleColor
 		round?: number
+		region?: ImageRegion
 		className?: string
 		style?: RmlStyle
 	}): React.ReactElement | null

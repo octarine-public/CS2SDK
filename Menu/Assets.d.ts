@@ -45,7 +45,7 @@ declare namespace MenuSDK {
 	 */
 	function CanCutSizedRegion(path: string): boolean
 	/** Returns a previously prepared raster source without creating or retaining a new asset. */
-	function PeekSizedAsset(path: string, width: number, height: number, radius?: number): string
+	function PeekSizedAsset(path: string, width: number, height: number, radius?: number, region?: ImageRegion): string
 	/**
 	 * A raster `path` resampled to the `width` by `height` screen pixels it is drawn at; sizes in dp
 	 * go through {@link DpToPx} first. A `radius` in pixels is baked into the alpha, so the source is
