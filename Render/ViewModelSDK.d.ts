@@ -12,6 +12,14 @@ interface ViewModelPart {
  * the `ViewModelSDK` instance.
  */
 interface CViewModel {
+	/** Whether the host supports overriding the first-person weapon position and field of view. */
+	get HasPositionOverride(): boolean
+	/** Sets the right and forward offsets and horizontal field of view. Disable to restore the game's settings. */
+	SetPositionOverride(enabled: boolean, x: number, y: number, fov: number): boolean
+	/** Whether the host supports local first-person model rotation. */
+	get HasRotationOverride(): boolean
+	/** Applies local pitch, yaw and roll in degrees while the position override is enabled. */
+	SetRotationOverride(pitch: number, yaw: number, roll: number): boolean
 	/** The active weapon's first-person model; undefined while there is none. */
 	get Weapon(): Nullable<ViewModelPart>
 	/** The gloves' first-person model; undefined with no glove item on, or on a host built before it. */

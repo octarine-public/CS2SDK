@@ -31,6 +31,14 @@ declare class CCameraManager {
  */
 interface CCS2CameraManager extends CCameraManager {
 	/**
+	 * Overrides the render width-to-height ratio. Pass 0 to restore the engine setting.
+	 * With adjustFov, converts scene and viewmodel FOV to the requested aspect ratio.
+	 * Returns false for an invalid ratio or when the host lacks the override.
+	 * @example
+	 * CameraSDK.SetAspectRatio(4 / 3)
+	 */
+	SetAspectRatio(ratio: number, adjustFov?: boolean): boolean
+	/**
 	 * Points the camera at `angles`, clamped to a pitch the game accepts and a yaw inside one
 	 * turn. The angle is modified in place.
 	 */

@@ -331,10 +331,10 @@ interface GFXInstance {
 	SetScenery(scenery: boolean): void
 	/**
 	 * Places an instance that stands free: `position` as `[x, y, z]`, `angles` as
-	 * `[pitch, yaw, roll]` in degrees, and a uniform `scale` of 1 unless given. Ignored while the
+	 * `[pitch, yaw, roll]` in degrees, and a uniform scale (default 1) or local-axis scales [x, y, z]. Ignored while the
 	 * instance rides a parent's bone or is merged onto its skeleton.
 	 */
-	SetTransform(position: number[], angles: number[], scale?: number): void
+	SetTransform(position: number[], angles: number[], scale?: number | [number, number, number]): void
 	/**
 	 * Plays a clip by name. It loops unless `loop` is false: then it plays once and holds its last
 	 * frame, for a clip another hands over to once it has played out.
