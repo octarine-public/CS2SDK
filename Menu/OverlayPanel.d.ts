@@ -161,6 +161,17 @@ declare namespace MenuSDK {
 		 * panel.Dockable = false
 		 */
 		public Dockable: boolean
+		/**
+		 * Draws the outline the panel wears while it is in hand, in place of the default: a hairline
+		 * in the accent round the panel at a card's corner radius. For a panel that is no card - bare
+		 * tiles, corners of its own. It is called after the content with the panel's rect in px, which
+		 * is the panel's own and not to be kept.
+		 *
+		 * @example
+		 * panel.DragOutline = r =>
+		 * 	MenuSDK.HudCard.Chip(r.x, r.y, r.Width, r.Height, 5, MenuSDK.HudColors.accent, 0, 255)
+		 */
+		public DragOutline: Nullable<(rect: Rectangle) => void>
 		/** @param life when the panel stands; see {@link EPanelLife}. */
 		constructor(menu: IOverlayMenu, key?: string, life?: EPanelLife)
 		/** The size factor {@link IOverlayMenu.Scale} holds, or 1 when the menu has none. */

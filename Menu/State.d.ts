@@ -122,8 +122,8 @@ declare namespace MenuSDK {
 	 */
 	const ControlsRowH = 64
 	/**
-	 * Height of the rail's window buttons stacked into a column, in dp, as a rail of icons or one no
-	 * wider than 160 dp draws them.
+	 * Height of the rail's window buttons stacked into a column, in dp, as a rail of icons draws
+	 * them.
 	 */
 	const ControlsRowVerticalH = 110
 	/** How many size presets are kept; saving one more drops the first in the list. */
