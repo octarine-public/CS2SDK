@@ -6,8 +6,17 @@ declare namespace MenuSDK {
 	 */
 	type IntroTargetKey = "wordmark" | "search" | "collapse" | "controls" | "subpanel" | "topbar" | "topnav" | "content" | `nav:${number}` | `toptab:${number}`
 	/**
+	 * Registers the open window's frame and content veil that {@link ReplayIntro} plays over, or
+	 * forgets them when `frame` is `undefined`.
+	 */
+	function SetIntroStage(frame: Nullable<HTMLElement>, veil: Nullable<(shown: number) => void>): void
+	/** Plays the intro again over the open window. Does nothing while the window is closed. */
+	function ReplayIntro(): void
+	/**
 	 * Registers `element` as the part of the window `key` names, or forgets the part when `element`
-	 * is `undefined`. While an intro still covers the window, the element is hidden at once.
+	 * is `undefined`. While an intro still covers the window, the element is hidden at once. A part
+	 * is hidden and faded through its `filter`, which the intro owns until it ends: the part must not
+	 * carry a filter of its own.
 	 */
 	function SetIntroTarget(key: IntroTargetKey, element: Nullable<HTMLElement>): void
 	/**
@@ -27,6 +36,19 @@ declare namespace MenuSDK {
 	 */
 	function IntroActive(): boolean
 	/**
+	 * Whether an intro still covers the window: from {@link PlayIntro} until its logo has reached the
+	 * corner and the parts of the window start to fade in.
+	 */
+	function IntroCovers(): boolean
+	/**
+	 * Calls `listener` every time an intro moves on: when it starts to cover the window, when it
+	 * starts to show the window's parts, and when it ends. Answers the call that stops it.
+	 *
+	 * @example
+	 * const stop = SubscribeIntro(() => banner.Set(IntroCovers() ? 0 : 1))
+	 */
+	function SubscribeIntro(listener: () => void): () => void
+	/**
 	 * Cancels a running intro and forgets every registered part, without showing what it hid.
 	 * Whether the intro has played is kept.
 	 */
@@ -39,11 +61,14 @@ declare namespace MenuSDK {
 	 */
 	function AbortIntro(): void
 	/**
-	 * Covers `frame` with the intro: a curtain in the opaque window background where the logo fades
-	 * in at four times its size, then shrinks into the top-left corner before the curtain lifts and
-	 * the registered parts fade in. {@link TickIntro} moves it on. Does nothing while one is running.
+	 * Plays the intro over `frame`: the window's content is veiled through `veil` so only its
+	 * themed glass shows, the logo fades in there at four times its size in the theme's logo colors,
+	 * then shrinks into the top-left corner before the veil lifts and the registered parts fade in.
+	 * A logo that wears its festive hat fades in with it on, the hat settling into place.
+	 * `veil` gets how much of the content shows, 0 to 1, and ends on 1. {@link TickIntro} moves it
+	 * on. Does nothing while one is running.
 	 */
-	function PlayIntro(frame: HTMLElement): void
+	function PlayIntro(frame: HTMLElement, veil: (shown: number) => void): void
 	/** Advances a running intro to `now`, read from `hrtime()`. Call it every frame. */
 	function TickIntro(now: number): void
 }

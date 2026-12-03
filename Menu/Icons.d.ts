@@ -47,6 +47,7 @@ declare namespace MenuSDK {
 		readonly Expand: "menu/ui/expand.svg"
 		readonly EyeOff: "menu/ui/eye-off.svg"
 		readonly Files: "menu/ui/files.svg"
+		readonly Gift: "menu/ui/gift.svg"
 		readonly GlassEdge: "menu/ui/glass-edge.svg"
 		readonly Globe: "menu/ui/globe.svg"
 		readonly GlobeSolid: "menu/ui/globe-solid.svg"
