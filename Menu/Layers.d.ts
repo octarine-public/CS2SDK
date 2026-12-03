@@ -46,7 +46,10 @@ declare namespace MenuSDK {
 	/**
 	 * Hands the keyboard focus back to the document of the menu window. An element keeps the focus a
 	 * click gave it after the menu closes, and while one has it the host holds every key back for the
-	 * UI. Only the menu window and its overlays take the focus: the other layers are `focus: none`.
+	 * UI. Only the menu window, its overlays and the menu's own panels take the focus; the world and
+	 * the cards stay on screen with the menu closed, so they are `focus: none`. RmlUi clicks only
+	 * where the document takes the focus: in a `focus: none` document `click` never fires and a
+	 * field cannot be focused by the mouse.
 	 */
 	function ReleaseFocus(): void
 	/**

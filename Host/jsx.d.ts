@@ -116,6 +116,19 @@ interface RmlInputProps extends RmlBaseProps {
 	ref?: React.RefCallback<HTMLElementFormControlInput>
 }
 
+/** What a `textarea` takes: the props of every element, its text, how it wraps and a ref to it. */
+interface RmlTextAreaProps extends RmlBaseProps {
+	/**
+	 * Text in the field, set as the `value` attribute; written only when it differs from the last
+	 * render's, as for an `input`. Enter types a line break, which arrives through `onChange`.
+	 */
+	value?: string
+	/** Set as the `wrap` attribute: `"soft"` wraps long lines, `"nowrap"` scrolls them. */
+	wrap?: "soft" | "nowrap"
+	/** Called with the element once it is in the tree, and with `null` once React drops it. */
+	ref?: React.RefCallback<HTMLElementFormControlTextArea>
+}
+
 /** The elements menu markup is written with, each the RmlUi element of its tag. */
 declare namespace JSX {
 	/** The tags menu markup may use, each with the props it takes. */
@@ -129,6 +142,8 @@ declare namespace JSX {
 		img: RmlImageProps
 		/** A one-line text field; what the user types arrives through `onChange`. */
 		input: RmlInputProps
+		/** A text field of several lines; what the user types arrives through `onChange`. */
+		textarea: RmlTextAreaProps
 		/**
 		 * RmlUi SVG plugin: rasterizes the source at the exact display size, so
 		 * vector icons stay sharp at any scale (image-color tint applies as usual).

@@ -19,6 +19,16 @@ declare namespace MenuSDK {
 		get HotkeysVisible(): boolean
 		set HotkeysVisible(value: boolean)
 		/**
+		 * Who besides the user may change this entry and everything under it: `"allow"`, `"confirm"`
+		 * (only once the user agrees) or `"deny"`; `undefined` leaves it to the node above and to the
+		 * entry's kind. A setting stricter than the one above wins; a looser one is ignored, but for
+		 * `"allow"` on a button or a keybind of a trusted package.
+		 * @example
+		 * menu.AddButton("Delete route").Guard = "deny"
+		 */
+		get Guard(): Nullable<EntryGuard>
+		set Guard(value: Nullable<EntryGuard>)
+		/**
 		 * Whether the control is disabled, by the script or by a Safe mode lock. Setting it changes
 		 * the script's part only.
 		 */

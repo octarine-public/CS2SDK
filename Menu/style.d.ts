@@ -139,6 +139,11 @@ interface RmlStyle {
 	 */
 	whiteSpace?: "normal" | "nowrap" | "pre" | "pre-wrap" | "pre-line"
 	/**
+	 * Inherited: where a line may break inside a word. `break-word` breaks a word too long for the
+	 * line, such as an address, and keeps the others whole.
+	 */
+	wordBreak?: "normal" | "break-all" | "break-word"
+	/**
 	 * A number is dp times `MenuSDK.Theme.FontScale`, the theme's text scale; a string such as
 	 * `"14dp"` is written unscaled. Text with no size set above it is 15dp.
 	 */

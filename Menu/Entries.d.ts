@@ -62,6 +62,11 @@ declare namespace MenuSDK {
 	 */
 	type EntryDocument = "config" | "changer" | "theme"
 	/**
+	 * Who besides the user may change an entry: anyone the menu lets, only once the user agrees, or
+	 * no one. Set through the handle's `Guard`.
+	 */
+	type EntryGuard = "allow" | "confirm" | "deny"
+	/**
 	 * An icon button a script puts on a row's right, before the row's settings button and drawn as
 	 * it is: a lock, a pin. The row is drawn again whenever its list is handed over anew.
 	 */
@@ -199,6 +204,11 @@ declare namespace MenuSDK {
 		 * (the keybinds list) can jump to the setting they mirror.
 		 */
 		revealTarget?: Entry
+		/**
+		 * Who besides the user may change the entry and everything under it; `undefined` leaves it
+		 * to the node above and to the entry's kind. Changed through the handle's `Guard`.
+		 */
+		guard?: EntryGuard
 		/**
 		 * Values a row draws but keeps in entries of their own: resetting the row resets them too,
 		 * and the row wears the changed mark while any of them is changed.
