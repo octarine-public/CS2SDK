@@ -23,6 +23,10 @@ declare class Player extends Entity {
 	public readonly Clan: string
 	/** The team the player coaches, as the number the server sends; -1 until it sends one. */
 	public readonly CoachingTeam: number
+	/** The player's points on the scoreboard. */
+	public readonly Score: number
+	/** How many rounds of the match the player was the MVP of. */
+	public readonly MVPs: number
 	/**
 	 * The player's money services as networked (`m_iAccount`, `m_iStartAccount`, …);
 	 * `undefined` until the server sends them. {@link Money} reads it.
@@ -44,8 +48,12 @@ declare class Player extends Entity {
 	public get PlayerPawn(): Nullable<PlayerPawn>
 	/** The player's money: `m_iAccount` of {@link MoneyServices}, 0 while there are none. */
 	public get Money(): number
+	/** The player's kills in the match; 0 until the server sends a count. */
+	public get Kills(): number
 	/** The player's deaths in the match; 0 until the server sends a count. */
 	public get Deaths(): number
+	/** The player's assists in the match; 0 until the server sends a count. */
+	public get Assists(): number
 	/** Whether this is the player at this client, the one `LocalPlayer` holds. */
 	public get IsLocalPlayer(): boolean
 }

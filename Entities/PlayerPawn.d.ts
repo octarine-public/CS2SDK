@@ -82,6 +82,16 @@ declare class PlayerPawn extends Entity {
 	 */
 	public get HasDefuser(): boolean
 	/**
+	 * Whether the pawn wears a helmet: `m_bHasHelmet` of {@link ItemServices}, false while there
+	 * are none.
+	 */
+	public get HasHelmet(): boolean
+	/**
+	 * The weapons the pawn carries, by `m_hMyWeapons` of {@link WeaponServices}: a new array on
+	 * each read, without the ones not on this client; empty while there are no services.
+	 */
+	public get Weapons(): WeaponBase[]
+	/**
 	 * The weapon in the pawn's hands. `null` while {@link WeaponServices} carries no
 	 * `m_hActiveWeapon`, `undefined` while that handle names no entity on this client.
 	 */

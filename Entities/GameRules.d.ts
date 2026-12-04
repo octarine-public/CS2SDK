@@ -67,8 +67,8 @@ declare class CGameRules extends Entity {
 	public readonly GameRestart: boolean
 	/** A timer for the start of the match's next phase. */
 	public readonly TimeUntilNextPhaseStarts: number
-	/** The phase the match is in, as the server numbers it. */
-	public readonly GamePhase: number
+	/** The phase the match is in: warmup, a half, the break between halves or the match over. */
+	public readonly GamePhase: EGamePhase
 	/** How many rounds the match has played. */
 	public readonly TotalRoundsPlayed: number
 	/** How many rounds the match has played in its current {@link GamePhase}. */
