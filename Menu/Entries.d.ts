@@ -570,6 +570,39 @@ declare namespace MenuSDK {
 		restore?: T
 	}
 	/**
+	 * What a screen button draws under its glyph: a dark copy dropped below it, a dark rim round it,
+	 * or a soft light in the button's tint behind it.
+	 */
+	type ScreenButtonEffect = "shadow" | "outline" | "glow"
+	/**
+	 * A button on the screen that stands in for a key: a click on it is a press of the hotkey or the
+	 * key bind that wears it. The user gives it a glyph, a tint, a size, a card or none and an effect
+	 * under the glyph, and drags it into place with the menu open.
+	 */
+	interface ScreenButton {
+		/** Path of the glyph; `""` for the icon of the row the button was made on. */
+		icon: string
+		/** The tint of the glyph and of the button while it is lit; the theme's own when undefined. */
+		color?: Color
+		/** Whether the glyph stands alone, with no card under it; a card while undefined. */
+		bare?: boolean
+		/** What is drawn under the glyph to hold it against the game; nothing while undefined. */
+		effect?: ScreenButtonEffect
+		/** Left edge of the button on the screen, in dp. */
+		x: number
+		/** Top edge of the button on the screen, in dp. */
+		y: number
+		/** Side of the button, in dp. */
+		size: number
+	}
+	/** The button a key bind wears: a click holds the bind down, or latches it until the next click. */
+	interface KeybindButton extends ScreenButton {
+		/** "hold" keeps the bind down while the mouse button is, "toggle" from one click to the next. */
+		mode: HotkeyMode
+		/** Whether the button is what holds the bind down right now; not persisted. */
+		held: boolean
+	}
+	/**
 	 * A key bound to an entry from its row's context menu. While the hotkey is active it drives
 	 * the entry to {@link EntryDriver.value}; a hold-mode hotkey reverts on release, a toggle-mode
 	 * one applies on every press.
@@ -583,6 +616,8 @@ declare namespace MenuSDK {
 		visibility: HotkeyVisibility
 		/** Whether this hotkey blocks its key from reaching the game. Off by default. */
 		claimsKey: boolean
+		/** The button the hotkey wears on the screen, pressed like its key; none while undefined. */
+		button?: ScreenButton
 	}
 	/** Which side of its threshold a logic rule holds its value on. */
 	type LogicWhen = "after" | "before"
@@ -973,6 +1008,8 @@ declare namespace MenuSDK {
 		defaultMode?: HotkeyMode
 		/** The mode the player picked; read while {@link defaultMode} is set. */
 		mode?: HotkeyMode
+		/** The button the bind wears on the screen, pressed like its key; none while undefined. */
+		button?: KeybindButton
 		/**
 		 * Called with the entry when the bound key goes down or up and when the key or the mode is
 		 * changed; the handle's `OnValue`, `OnPressed` and `OnRelease` add to it.

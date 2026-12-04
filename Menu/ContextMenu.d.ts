@@ -137,7 +137,7 @@ declare namespace MenuSDK {
 	 */
 	function OpenContextMenu(entry: Entry, x: number, y: number): void
 	/**
-	 * Closes the context menu, the hotkey and logic panels, and the side panel whose closer
+	 * Closes the context menu, the hotkey, button and logic panels, and the side panel whose closer
 	 * {@link AttachContextFlyout} was handed.
 	 */
 	function CloseContextMenu(): void
