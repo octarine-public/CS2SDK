@@ -238,6 +238,13 @@ declare namespace MenuSDK {
 	/** An image's own size in the file's pixels, cached and settled like {@link HostMeasureText}. */
 	function HostImageSize(path: string): Nullable<[number, number]>
 	/**
+	 * The largest size inside `width` by `height` that keeps the image's own proportions, by
+	 * {@link HostImageSize}. An image not measured yet fills the box and settles on a later frame.
+	 * @example
+	 * const [w, h] = MenuSDK.HostImageFit("panorama/images/items/blink_png.vtex_c", 20, 20) // 20, 15
+	 */
+	function HostImageFit(path: string, width: number, height: number): [number, number]
+	/**
 	 * Whether the host has a source decoded and in hand, asked afresh every time. Nothing is cached
 	 * and no measure miss is noted - the answer is expected to change, and the next frame is the
 	 * time to ask again. A host that cannot say is taken at its word that the source is ready.

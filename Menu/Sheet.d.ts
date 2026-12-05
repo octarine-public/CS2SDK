@@ -166,6 +166,11 @@ declare namespace MenuSDK {
 		 */
 		readonly SwapOn: "oct-swap-on"
 		/**
+		 * An element that scrolls on its own, such as a `textarea`, whose scrollbar becomes a thin
+		 * rounded `ScrollThumb` without arrows, `ScrollThumbHover` under the pointer.
+		 */
+		readonly ThinScroll: "oct-thin-scroll"
+		/**
 		 * Marks an element as on, open or selected, for each class here with a look for that state.
 		 * {@link ClassOn} adds it.
 		 */

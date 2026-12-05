@@ -170,6 +170,14 @@ declare namespace MenuSDK {
 		flash: (id: string, text: string) => void
 		flashOf: (id: string) => Nullable<string>
 	}
+	/**
+	 * «Copy» of a config page: `copy` puts text on the system clipboard, and `copied` is true for
+	 * `ms` after the host took it - the time the control says so.
+	 */
+	function useCopy(ms?: number): {
+		copied: boolean
+		copy: (text: string) => void
+	}
 	/** A row of the context menu that {@link OpenActionsUnder} and {@link OpenActionsAtCursor} open. */
 	interface CfgAction {
 		/** Path of the icon in front of the label. */
