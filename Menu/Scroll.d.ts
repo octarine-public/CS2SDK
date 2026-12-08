@@ -8,8 +8,8 @@ declare namespace MenuSDK {
 	class ScrollController {
 		/**
 		 * Takes over the elements of a {@link Scroll}: `root` clips, `content` moves, `lead` and
-		 * `tail` stand in for hidden rows, `thumb` takes the pointer and `thumbFill` draws it. Without
-		 * both `fadeTop` and `fadeBottom` the edges do not fade.
+		 * `tail` stand in for hidden rows, `thumb` takes the pointer and `thumbFill` draws it. An edge
+		 * given no element, `fadeTop` or `fadeBottom`, does not fade.
 		 */
 		constructor(root: HTMLElement, content: HTMLElement, lead: HTMLElement, tail: HTMLElement, thumb: HTMLElement, thumbFill: HTMLElement, fadeTop?: HTMLElement, fadeBottom?: HTMLElement)
 		/** How far the content is scrolled, in screen pixels from the top; it moves while it glides. */
@@ -104,11 +104,13 @@ declare namespace MenuSDK {
 	/**
 	 * A scroll area. `fade` names the surface the area lies on and turns the edge scrims on: a strip
 	 * of that colour over each edge the content runs past, so a cut row fades out instead of ending
-	 * on the border.
+	 * on the border. `fadeEdges` keeps the scrim to one edge, for an area that a ruled bar already
+	 * ends on the other side.
 	 */
 	function Scroll(props: {
 		style?: RmlStyle
 		fade?: keyof IThemePalette
+		fadeEdges?: "both" | "top" | "bottom"
 		controller?: (controller: Nullable<ScrollController>) => void
 		rootRef?: (element: Nullable<HTMLElement>) => void
 		children?: React.ReactNode
