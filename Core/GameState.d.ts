@@ -91,6 +91,11 @@ declare class CGameState {
 	 * GameState.ExecuteClientCommand("+in_mantle; -in_mantle")
 	 */
 	public ExecuteClientCommand(command: string): boolean
+	/**
+	 * Leaves the server the client is on, as the console's `disconnect` does; `false` when the
+	 * engine refused it.
+	 */
+	public Disconnect(): boolean
 	/** `latency` seconds rounded up to whole ticks, and never less than one tick. */
 	public GetIOLag(latency: number): number
 	/**

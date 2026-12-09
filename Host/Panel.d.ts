@@ -70,6 +70,13 @@ declare class Panel {
 	 * const map = hud.Find("map_render")
 	 */
 	public Find(id: string): Nullable<Panel>
+	/**
+	 * Finds the first descendant, depth first in layout order, that carries the CSS class `name`:
+	 * the way to a panel the layout gives a class but no id, as most labels.
+	 * @example
+	 * const price = card.FindWithClass("GoldLabel")?.Text
+	 */
+	public FindWithClass(name: string): Nullable<Panel>
 	/** The child with id `id` directly under the panel, or undefined; {@link Find} looks deeper. */
 	public FindChild(id: string): Nullable<Panel>
 	/** How many children the panel has; 0 once the game has destroyed it. */
@@ -133,6 +140,13 @@ declare class Panel {
 	 * page.RunScript(`$.GetContextPanel().AddClass("Compact")`)
 	 */
 	public RunScript(script: string): void
+	/**
+	 * Sends the event `event` describes, written as Panorama writes one (`Name( argument, … )`), to
+	 * this panel, from where it bubbles up to whatever handles it, after `delay` seconds.
+	 * @example
+	 * panel.DispatchEvent("DOTADarkCarnivalInventoryAugmentGridClose()")
+	 */
+	public DispatchEvent(event: string, delay?: number): void
 	/**
 	 * Calls the handler of `script` with `payload` in this panel's layout context, as
 	 * `PanoramaScript.Call` does. Answers false once the game has destroyed the panel. Main thread

@@ -48,6 +48,19 @@ interface EventsMap {
 	 */
 	ServerInfo: [map: RecursiveProtobuf]
 	/**
+	 * A spawn group placed a map into the world: `msg` is its `CNETMsg_SpawnGroup_Load` decoded,
+	 * the manifest left out. `worldname` names the map, as `ServerInfo` does or by its path under
+	 * `maps/`; a non-empty `entitylumpname` names the one entity lump of it the group places. Both
+	 * sit at `world_offset_pos` turned by `world_offset_angle`; the server's own map never comes
+	 * here. Each one still loaded comes again right after `ServerInfo` as the scripts start.
+	 */
+	SpawnGroupLoaded: [msg: RecursiveProtobuf]
+	/**
+	 * The spawn group `handle` of a `SpawnGroupLoaded` was unloaded: by the server, or by the next
+	 * `ServerInfo`, which every spawn group still loaded leaves before.
+	 */
+	SpawnGroupUnloaded: [handle: number]
+	/**
 	 * A tick message from the server, `CNETMsg_Tick`: `tick` is the server tick, the rest its
 	 * other fields in order, 0 or `""` where the message has none.
 	 */
