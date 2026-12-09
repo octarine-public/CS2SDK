@@ -2,10 +2,11 @@
 declare namespace MenuSDK {
 	/**
 	 * The full-screen elements the menu's surfaces render into, from the bottom up: `panels`,
-	 * `cards`, `menuCards`, `main`, `portal`. None of them takes the pointer itself.
+	 * `cards`, `menuCards`, `main`, `portal`; {@link SetMenuPanelsFront} swaps `menuCards` and
+	 * `main`. None of them takes the pointer itself.
 	 */
 	interface LayerSet {
-		/** The root that holds `main` and `portal`; without layer documents, the one that holds all. */
+		/** The root that holds `main`; without layer documents, the one that holds all. */
 		readonly root: HTMLElement
 		/** The world layer: overlays anchored to the world, under every card. */
 		readonly panels: HTMLElement
@@ -15,11 +16,15 @@ declare namespace MenuSDK {
 		 * The menu's own panels: the preview card and its stage. They stand over the cards of every
 		 * package and under the menu chrome, so what the menu opens beside the window is covered by
 		 * no more than the window itself — a HUD card another script drew cannot come over it.
+		 * {@link SetMenuPanelsFront} brings them over the window.
 		 */
 		readonly menuCards: HTMLElement
 		/** The menu window. */
 		readonly main: HTMLElement
-		/** The overlays of {@link ShowOverlay} over the menu window: tooltips, popups, modals. */
+		/**
+		 * The overlays of {@link ShowOverlay}: tooltips, popups, modals. They stand over the menu
+		 * window and the menu's own panels alike, whichever of the two is in front.
+		 */
 		readonly portal: HTMLElement
 		/** Invisible document used only for intrinsic resource measurements. */
 		readonly measure: HTMLElement
@@ -37,12 +42,20 @@ declare namespace MenuSDK {
 	function StyleSheetTargets(): readonly HTMLDocument[]
 	/**
 	 * The layer set, built on first use and kept until {@link ResetLayers}. On a host with layer
-	 * documents the world, the cards, the menu's own panels and the menu chrome each live in a
-	 * document of their own, so a layout change in one never reformats another, and the same layer
+	 * documents the world, the cards, the menu's own panels, the menu chrome and its overlays each
+	 * live in a document of their own, so a layout change in one never reformats another, and the same layer
 	 * of every package stacks at the same height. Without them all share one root in the base
 	 * document, in the same order.
 	 */
 	function Layers(): LayerSet
+	/** Whether the menu's own panels currently stand in front of the menu window. */
+	function IsMenuPanelsFront(): boolean
+	/**
+	 * Puts the menu's own panels in front of the menu window, or back under it. A panel that
+	 * overlaps the window and takes clicks of its own calls it on a press, so whichever of the two
+	 * the user last touched is the one on top; the overlays stay over both.
+	 */
+	function SetMenuPanelsFront(front: boolean): void
 	/**
 	 * Hands the keyboard focus back to the document of the menu window. An element keeps the focus a
 	 * click gave it after the menu closes, and while one has it the host holds every key back for the
