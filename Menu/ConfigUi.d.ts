@@ -128,6 +128,8 @@ declare namespace MenuSDK {
 		size?: CfgButtonSize
 		active?: boolean
 		enabled?: boolean
+		/** Corner radius of the hover and active fill in dp; {@link ControlRadius} when left out. */
+		radius?: number
 		style?: RmlStyle
 		onClick: (event: Event) => void
 	}): React.ReactElement
