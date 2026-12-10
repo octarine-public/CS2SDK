@@ -21,5 +21,14 @@ declare namespace MenuSDK {
 		 * MenuSDK.MenuDebug.MenuOwnership()
 		 */
 		MenuOwnership(): Nullable<IMenuOwnership>
+		/**
+		 * Puts the AI chat on simulated data, or with `false` gives it back to the real AI, and opens it. The
+		 * simulation spends no tokens and needs no client: runs read the real menu and type out a made-up answer, a
+		 * message with «error» ends in an error and one with «long» gets a long answer. `/demo` in the chat does the
+		 * same. Returns whether the simulation runs; always `false` outside a debug build.
+		 * @example
+		 * MenuSDK.MenuDebug.ChatDemo()
+		 */
+		ChatDemo(on?: boolean): boolean
 	}
 }
