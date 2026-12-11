@@ -11,15 +11,18 @@ declare class CPanorama {
 	 */
 	public Root(window: string): Nullable<Panel>
 	/**
-	 * Finds a panel by id anywhere under a window and caches it, so repeated calls do not walk
-	 * the tree again. The result is dropped automatically when the window is rebuilt.
+	 * Finds a panel by id anywhere under a window. A hit is kept until the panel or its window is
+	 * destroyed, so asking again costs one native call. A miss walks every panel under the window:
+	 * on every call until the game SDK has called `SetPanoramaFrameTracksPanels`, then at most once
+	 * between two `PanoramaFrame`s, which come every frame while the game's UI keeps changing. To
+	 * wait for a panel that may not be built, look under the nearest panel that holds it instead.
 	 * @example
 	 * const map = Panorama.Find(PanoramaWindow.Hud, "map_render")
 	 */
 	public Find(window: string, id: string): Nullable<Panel>
 	/**
-	 * Drops every panel {@link Find} has cached for `window`, so the next `Find` walks its tree
-	 * again. The SDK calls it when a window is created or destroyed.
+	 * Drops every panel and every miss {@link Find} keeps for `window`, so the next `Find` walks
+	 * its tree again. The SDK calls it when a window is created or destroyed.
 	 */
 	public Forget(window: string): void
 	/** Stops the handler whose handle `Panel.OnEvent` answered. Main thread only. */
