@@ -33,6 +33,7 @@ declare namespace MenuSDK {
 		readonly ChipActive: "menu/ui/chip-active.svg"
 		readonly CircleAlert: "menu/ui/circle-alert.svg"
 		readonly CircleCheck: "menu/ui/circle-check.svg"
+		readonly CirclePause: "menu/ui/circle-pause.svg"
 		readonly CircleX: "menu/ui/circle-x.svg"
 		readonly Clock: "menu/ui/clock.svg"
 		readonly ClockSeconds: "menu/ui/clock-seconds.svg"
