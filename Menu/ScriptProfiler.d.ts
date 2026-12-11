@@ -2,11 +2,10 @@
 declare namespace MenuSDK {
 	/**
 	 * The script profiler: an overlay table of the time each script or event handler took per second
-	 * over a sampling window, with its settings in the menu under Settings, Script Profiler. Only a
-	 * debug build sets it up.
+	 * over a sampling window, with its settings in the menu under Settings, Script Profiler.
 	 */
 	interface CScriptProfiler {
-		/** Registers the shared profiler settings and RmlUi overlay once; a release build skips both. */
+		/** Registers the shared profiler settings and RmlUi overlay once. */
 		Setup(): void
 		/**
 		 * Publishes a completed sampling window on a stable menu frame boundary. Only the stack the

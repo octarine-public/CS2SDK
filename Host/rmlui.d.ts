@@ -295,6 +295,23 @@ declare function SetRMLShaderVectors(
 declare function RMLShaderSlotCount(): number
 
 /**
+ * The look of every `shader("cosmos <radius_dp>")` decorator: a ringed planet among stars over
+ * the element's fill, clipped to a rounded rectangle of that radius and moved by the host's clock.
+ * `style` is 0 for dots and 1 for characters, `scene` 0 for the stars alone and 1 with the planet,
+ * `density` 0 to 1 how many stars, `speed` the pace (0 holds it), `scale` the size of the dots and
+ * characters, `ink` and `accent` its colors as 0xRRGGBBAA. Also the cosmos shader's capability marker.
+ */
+declare function SetRMLCosmos(
+	style: number,
+	scene: number,
+	density: number,
+	speed: number,
+	scale: number,
+	ink: number,
+	accent: number
+): void
+
+/**
  * Mints an image source for bytes a script holds, such as cover art it fetched or a chart it
  * built, so an element can name something that was never a file. The answer goes straight into
  * `src`.

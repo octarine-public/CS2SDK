@@ -39,6 +39,7 @@ declare namespace MenuSDK {
 		readonly CloudFog: "menu/ui/cloud-fog.svg"
 		readonly CloudSun: "menu/ui/cloud-sun.svg"
 		readonly Coins: "menu/ui/coins.svg"
+		readonly Columns3: "menu/ui/columns-3.svg"
 		readonly ControlLabel: "menu/ui/control-label.svg"
 		readonly DividerV: "menu/ui/divider-v.svg"
 		readonly DotNew: "menu/ui/dot-new.svg"
