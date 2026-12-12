@@ -505,6 +505,16 @@ declare namespace MenuSDK {
 		backAction?: () => boolean
 		/** Whether the node's pages, and its children's, drop the top bar and give its height to the page. */
 		hideTopBar?: boolean
+		/**
+		 * Whether the tab stands apart from the others, fixed under the side column's list of tabs.
+		 * Changed through {@link Node.PinnedBottom}, which redraws the menu.
+		 */
+		pinnedBottom?: boolean
+		/**
+		 * What a click on the tab runs instead of opening it. Changed through
+		 * {@link Node.TabAction}, which redraws the menu.
+		 */
+		tabAction?: () => void
 	}
 	/** A button a note carries at its end, which a click anywhere on the note presses too. */
 	interface DescriptionAction {

@@ -64,7 +64,8 @@ declare namespace MenuSDK {
 	 * Opens or closes `node` and redraws the menu; nothing happens while it already is so. Opening a
 	 * top-level tab, or a page of a tab that does not lay its pages out inline, closes the nodes beside
 	 * it; general tabs neither close others nor are closed. It also settles the node's card fold, and
-	 * takes its new mark off once nothing new is left under it.
+	 * takes its new mark off once nothing new is left under it. Opening a tab with a
+	 * {@link NodeEntry.tabAction} runs that instead and opens nothing.
 	 */
 	function OpenNode(node: NodeEntry, value: boolean): void
 	/**

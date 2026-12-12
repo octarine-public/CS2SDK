@@ -12,8 +12,8 @@ declare namespace MenuSDK {
 	function FlushDragMove(): void
 	/**
 	 * Opens the drag shield over the menu and hands the cursor's moves to `onMove` in layout units,
-	 * at most once a frame; `onEnd` runs once when the drag ends, wherever the button is let go or
-	 * when the menu closes first. A drag that follows the host's cursor on its own, such as an
+	 * in the frame that takes them; `onEnd` runs once when the drag ends, wherever the button is let
+	 * go or when the menu closes first. A drag that follows the host's cursor on its own, such as an
 	 * overlay card's, passes no `onMove`. A drag still open when the next one begins is ended first,
 	 * and its `onEnd` runs.
 	 */

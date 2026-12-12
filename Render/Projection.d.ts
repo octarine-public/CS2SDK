@@ -49,11 +49,9 @@ interface CProjection {
 	/**
 	 * Allocation-free `WorldToScreen`: writes `[x, y]` screen pixels into `out` and reports whether
 	 * the point is in front of the camera; a point outside the frame lands past the window's edge.
-	 * Prefer this when projecting every entity every frame.
-	 *
-	 * The buffer carries the camera as well as the point, because the games disagree on what the
-	 * native side needs: Deadlock and CS2 project with the engine's own view-projection matrix and
-	 * read the point alone, while Dota rebuilds the matrix from these camera fields.
+	 * Prefer it when projecting every entity every frame. The buffer carries the camera as well:
+	 * Deadlock and CS2 project with the engine's view-projection matrix and read the point alone,
+	 * while Dota rebuilds the matrix from these camera fields, its field of view among them.
 	 * @example
 	 * const screen: [number, number] = [0, 0]
 	 * if (Projection.WorldToScreenXYZ(pos.x, pos.y, pos.z, screen)) { ... }

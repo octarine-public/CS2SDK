@@ -1540,6 +1540,26 @@ declare namespace MenuSDK {
 		public get HideTopBar(): boolean
 		public set HideTopBar(value: boolean)
 		/**
+		 * Keeps a tab apart from the others, fixed at the foot of the side column: under the list of
+		 * tabs, which scrolls without it, and above the column's buttons. In the top layout it is the
+		 * last tab of the strip. Only a tab ({@link Menu.AddEntry}) reads it.
+		 * @example
+		 * const changelog = MenuSDK.Menu.AddEntry("Changelog", icon)
+		 * changelog.PinnedBottom = true
+		 */
+		public get PinnedBottom(): boolean
+		public set PinnedBottom(value: boolean)
+		/**
+		 * Makes a tab a button: a click on it, in the side column or the top strip, runs this
+		 * instead of opening the tab, and the tab never stands as the open one. For a tab that
+		 * shows a dialog rather than pages of its own. Only a tab ({@link Menu.AddEntry}) reads it.
+		 * @example
+		 * const news = MenuSDK.Menu.AddEntry("Changelog", icon)
+		 * news.TabAction = () => ShowNews()
+		 */
+		public get TabAction(): Nullable<() => void>
+		public set TabAction(value: Nullable<() => void>)
+		/**
 		 * A popover of settings hanging off `host`: a row grows a button at its end, and the chip a
 		 * page wears as its {@link HeaderControl} grows one beside it in the top bar, opening
 		 * everything added to the node this returns. Named after the host by default; a name of its

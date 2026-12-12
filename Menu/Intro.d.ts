@@ -20,16 +20,10 @@ declare namespace MenuSDK {
 	 */
 	function SetIntroTarget(key: IntroTargetKey, element: Nullable<HTMLElement>): void
 	/**
-	 * Whether the intro has played in this game session. A script reload keeps it once
-	 * {@link RestoreIntro} has settled.
+	 * Whether the intro has played in this game session: a script reload counts it as played once
+	 * the boot's `RestoreSession` has settled, so it runs once per game session, not once per reload.
 	 */
 	function IntroPlayed(): boolean
-	/**
-	 * Settles once the menu knows whether this load opens the game session or reloads inside it. The
-	 * first load stamps the session into the client's store; a reload finds the stamp and counts the
-	 * intro as played, so it runs once per game session rather than once per script reload.
-	 */
-	function RestoreIntro(): Promise<void>
 	/**
 	 * Whether an intro is running: from {@link PlayIntro} until the last part has faded in or
 	 * {@link AbortIntro} or {@link ResetIntro} ends it.
