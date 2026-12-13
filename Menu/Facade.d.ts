@@ -1560,6 +1560,26 @@ declare namespace MenuSDK {
 		public get TabAction(): Nullable<() => void>
 		public set TabAction(value: Nullable<() => void>)
 		/**
+		 * A second, smaller line under a tab's name in the side column, which makes the tab's row
+		 * taller; a localization key. The collapsed column and the top strip show the tab without
+		 * it. Only a tab ({@link Menu.AddEntry}) reads it.
+		 * @example
+		 * const report = MenuSDK.Menu.AddEntry("Found a bug?", icon)
+		 * report.TabNote = "Report a problem"
+		 */
+		public get TabNote(): Nullable<string>
+		public set TabNote(value: Nullable<string>)
+		/**
+		 * Paints a tab's icon, name and {@link Node.TabNote} in a tone of its own in the side
+		 * column, whether the tab is hovered or not: `"bad"` is the theme's danger red. The top
+		 * strip shows the tab in the tabs' colors. Only a tab ({@link Menu.AddEntry}) reads it.
+		 * @example
+		 * const report = MenuSDK.Menu.AddEntry("Found a bug?", icon)
+		 * report.TabTone = "bad"
+		 */
+		public get TabTone(): Nullable<TabTone>
+		public set TabTone(value: Nullable<TabTone>)
+		/**
 		 * A popover of settings hanging off `host`: a row grows a button at its end, and the chip a
 		 * page wears as its {@link HeaderControl} grows one beside it in the top bar, opening
 		 * everything added to the node this returns. Named after the host by default; a name of its

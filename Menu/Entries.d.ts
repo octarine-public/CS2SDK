@@ -515,7 +515,20 @@ declare namespace MenuSDK {
 		 * {@link Node.TabAction}, which redraws the menu.
 		 */
 		tabAction?: () => void
+		/**
+		 * A second, smaller line the side column shows under the tab's name, a localization key.
+		 * Changed through {@link Node.TabNote}, which redraws the menu.
+		 */
+		tabNote?: string
+		/**
+		 * The tone the side column paints the tab's icon and lines in, `"bad"` the danger red;
+		 * the tabs' own colors without one. Changed through {@link Node.TabTone}, which redraws
+		 * the menu.
+		 */
+		tabTone?: TabTone
 	}
+	/** A tone a tab of the side column is painted in instead of the tabs' own colors. */
+	type TabTone = "bad"
 	/** A button a note carries at its end, which a click anywhere on the note presses too. */
 	interface DescriptionAction {
 		/** The button's label, a localization key. */

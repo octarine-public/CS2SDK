@@ -163,6 +163,16 @@ declare namespace MenuSDK {
 		 */
 		readonly reloadScripts?: () => void
 		/**
+		 * Takes the report the user sent from the menu's Report a problem form and answers whether it
+		 * kept it: on `false` the form stays open. Without this the menu has no Found a bug? tab.
+		 * `text` is at most 2000 bytes of UTF-8. Its first line is `[bug] when=<time> open=<n>s`:
+		 * the time is `now`, `2min` or `custom`, `n` the seconds the form stood open. After
+		 * `when=custom` comes a line `when: <the user's own words>`, then the description.
+		 * @example
+		 * AttachHost({ reportProblem: text => AddTelemetryMarker(text) })
+		 */
+		readonly reportProblem?: (text: string) => boolean
+		/**
 		 * The user moved the menu-scale slider in the shared Settings tab. The game
 		 * stores the value it serves back through {@link MenuHost.scale} and
 		 * relayouts whatever depends on it. Without this the slider is not shown.
