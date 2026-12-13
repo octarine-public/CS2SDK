@@ -164,7 +164,7 @@ declare namespace MenuSDK {
 		readonly reloadScripts?: () => void
 		/**
 		 * Takes the report the user sent from the menu's Report a problem form and answers whether it
-		 * kept it: on `false` the form stays open. Without this the menu has no Found a bug? tab.
+		 * kept it: on `false` the form stays open. The form is opened by `OpenProblemReport`.
 		 * `text` is at most 2000 bytes of UTF-8: the description, an empty line, then a last line
 		 * `open=<n>s`, the seconds the form stood open. A time other than just now stands before
 		 * it on that line, `when=2min` or `when=custom`, and the user's own words for a custom one
