@@ -40,6 +40,23 @@ interface RmlStyle {
 	 * an ancestor sets `"auto"`.
 	 */
 	pointerEvents?: "auto" | "none"
+	/**
+	 * Inherited: the cursor shown over the element, in the game's own look where it has one.
+	 * `input` and `textarea` show `text` unless they are a checkbox, radio, range or button.
+	 */
+	cursor?:
+		| "default"
+		| "text"
+		| "pointer"
+		| "move"
+		| "not-allowed"
+		| "wait"
+		| "progress"
+		| "crosshair"
+		| "ew-resize"
+		| "ns-resize"
+		| "nwse-resize"
+		| "nesw-resize"
 	boxSizing?: "border-box" | "content-box"
 	flexDirection?: "row" | "column" | "row-reverse" | "column-reverse"
 	flexWrap?: "nowrap" | "wrap" | "wrap-reverse"
