@@ -29,6 +29,11 @@ declare namespace MenuSDK {
 	/** How long the menu's open motion runs at the designed pace, in ms. */
 	function OpenDuration(): number
 	/**
+	 * Whether the menu's open motion is under way: from the window opening until its fade has landed.
+	 * A surface with an entrance of its own holds it back meanwhile and comes up on the window's.
+	 */
+	function MenuOpening(): boolean
+	/**
 	 * Puts a surface standing outside the window on the window's own open motion, or takes it off
 	 * again; `glass` is the layer inside it carrying the backdrop blur, for one that is frosted.
 	 * The progress is written the moment it registers, so a card mounting into an open window is on

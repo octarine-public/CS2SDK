@@ -788,6 +788,17 @@ declare namespace MenuSDK {
 		public get Mode(): Nullable<HotkeyMode>
 		public set Mode(value: HotkeyMode)
 		/**
+		 * Whether the bind wears a button on the screen, the one "New button" in its row's context
+		 * menu makes: a click on it presses the bind, so the bind works with no key. Set, a bind
+		 * without one gets a button with its row's icon beside the menu window, for the player to
+		 * drag into place with the menu open; cleared, the button is taken away. Saved with the bind.
+		 * @example
+		 * const key = tree.AddKeybind("Farm key", "")
+		 * tree.AddButton("Button on the screen").OnValue(() => (key.ScreenButton = true))
+		 */
+		public get ScreenButton(): boolean
+		public set ScreenButton(value: boolean)
+		/**
 		 * The bind as a name: `"Ctrl + F"` for a combination, `"F"` for one key, `"None"` while
 		 * unbound. Set, it takes a name of the same form, each key as `SharedSDK.KeyNames` spells
 		 * it; a name it cannot read leaves the bind with no key.
