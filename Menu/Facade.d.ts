@@ -804,6 +804,18 @@ declare namespace MenuSDK {
 		public get ScreenButton(): boolean
 		public set ScreenButton(value: boolean)
 		/**
+		 * Calls `callback` every time the bind gains its screen button or loses it, and once right away
+		 * unless {@link executeOnAdd} is off. The row's context menu, the button's "Remove button", a
+		 * config loaded or reset and {@link ScreenButton} all count. A switch that puts the button out
+		 * follows the button this way instead of saving a state of its own.
+		 * @example
+		 * const shown = tree.AddToggle("Button on the screen", false)
+		 * shown.SaveConfig = false
+		 * shown.OnValue(toggle => (key.ScreenButton = toggle.value))
+		 * key.OnScreenButton(caller => (shown.value = caller.ScreenButton))
+		 */
+		public OnScreenButton(callback: (caller: Keybind) => void): Keybind
+		/**
 		 * The bind as a name: `"Ctrl + F"` for a combination, `"F"` for one key, `"None"` while
 		 * unbound. Set, it takes a name of the same form, each key as `SharedSDK.KeyNames` spells
 		 * it; a name it cannot read leaves the bind with no key.
