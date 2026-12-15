@@ -141,9 +141,14 @@ declare namespace MenuSDK {
 		OnConfigLoaded(): void
 		/**
 		 * Whether this machine had not shown the control before the config was loaded at start. Its
-		 * row carries the "new" mark until the pointer has been over it.
+		 * row carries the "new" mark until the pointer has been over it. A script sets it to put the
+		 * mark on or take it off; a tab that is a button ({@link Node.TabAction}) keeps it until the
+		 * script sets it again.
+		 * @example
+		 * changelog.FirstTime = unread.length !== 0
 		 */
 		get FirstTime(): boolean
+		set FirstTime(value: boolean)
 		/** Whether the control's value is saved to the config. */
 		get SaveConfig(): boolean
 		set SaveConfig(value: boolean)
