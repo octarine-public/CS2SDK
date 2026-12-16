@@ -57,11 +57,6 @@ declare class NetworkedParticle {
 	/** The texture the server set for a texture attribute of the effect, by attribute name. */
 	public readonly TextureAttributes: Map<string, string>
 	/**
-	 * When the effect is estimated to end, on the `GameState.RawGameTime` clock: worked out from
-	 * its particle file as it was created, or -1 for an effect the file gives no end.
-	 */
-	public readonly EndTime: number
-	/**
 	 * {@link Path} with an economy item's replacement undone: the particle file the item's own
 	 * stands in for, or `Path` itself when it replaces none.
 	 */
@@ -78,6 +73,12 @@ declare class NetworkedParticle {
 	public FrozenAt: number
 	/** The text the server set on the effect; empty when it set none. */
 	public Text: string
+	/**
+	 * When the effect is estimated to end, on the `GameState.RawGameTime` clock: worked out from
+	 * its particle file and the time it was created, or -1 for an effect the file gives no end.
+	 * The file is read when the first effect of that file is asked for this.
+	 */
+	public get EndTime(): number
 	/**
 	 * Takes the particle out of {@link Instances} and emits `ParticleDestroyed`. This ends the
 	 * SDK's tracking of the effect only: the effect in the game is left as it is.
