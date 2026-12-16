@@ -326,9 +326,15 @@ declare namespace MenuSDK {
 }
 
 declare namespace MenuSDK {
-	/** Stacking orders for {@link ShowOverlay}: a higher order draws above a lower one. */
+	/**
+	 * Stacking orders for {@link ShowOverlay}: a higher order draws above a lower one, except
+	 * {@link OverlayOrder.Tooltip}.
+	 */
 	const OverlayOrder: {
-		/** Tooltips and toasts. The only order {@link HasInteractiveOverlays} does not count. */
+		/**
+		 * Tooltips and toasts, drawn above popups and modals and below the drag shield. The only
+		 * order {@link HasInteractiveOverlays} does not count.
+		 */
 		Tooltip: number
 		/**
 		 * Popups and dropdowns. The cursor counts as over the menu only on their panels, and
@@ -353,7 +359,7 @@ declare namespace MenuSDK {
 	function HideOverlay(key: string): void
 	/** Whether an overlay is shown under `key`. */
 	function IsOverlayOpen(key: string): boolean
-	/** Whether an overlay above the tooltip order is shown: a popup, a modal or a drag shield. */
+	/** Whether an overlay other than a tooltip is shown: a popup, a modal or a drag shield. */
 	function HasInteractiveOverlays(): boolean
 	/**
 	 * Positional input test: modal- and drag-order overlays cover the screen and
