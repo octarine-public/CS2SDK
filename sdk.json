@@ -5,9 +5,9 @@
 	"layers": {
 		"shared-sdk": "2bf1c1e",
 		"source2-sdk": "0847fb7",
-		"menu-sdk": "81efa71",
+		"menu-sdk": "bea1674",
 		"cs2-sdk": "c9fdfed"
 	},
 	"files": 255,
-	"treeHash": "sha256:6dff57bee5d268385c722a9df70ac58e9ef52c7d8fe60e06e30f0888816108d9"
+	"treeHash": "sha256:ca211c75d388e5695a6600572a8eecbdbd01fc1a265c4fa1510853cc2861536d"
 }

@@ -208,7 +208,7 @@ declare namespace MenuSDK {
 	/**
 	 * The row of an image selector: its name, and its images as tiles under it. A click turns a tile
 	 * on or off, and a draggable selector is reordered by dragging. One with a catalogue shows only
-	 * the chosen tiles, which a click drops, and a tile that opens the catalogue.
+	 * the chosen tiles, which a click drops, and an Add action beside the name.
 	 */
 	function ImageSelectorRow(props: {
 		entry: ImagesEntry
