@@ -130,7 +130,8 @@ declare function equipmentIcon(iconName: string): string
 /**
  * Width of an equipment icon per unit of its height, read from the svg at `path`: its `viewBox`,
  * or its `width` and `height` when it has none. 1 when the file cannot be read or states no
- * size. The file is read once per path.
+ * size. An icon this package ships (`equipmentIcon`) is looked up in a table made from its
+ * files, so it costs no file read; any other path is read once.
  *
  * @example
  * const width = height * equipmentIconAspect(equipmentIcon("ak47"))
