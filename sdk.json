@@ -4,10 +4,10 @@
 	"dir": "CS2SDK",
 	"layers": {
 		"shared-sdk": "2bf1c1e",
-		"source2-sdk": "0847fb7",
+		"source2-sdk": "c8a1b19",
 		"menu-sdk": "fc6cf53",
 		"cs2-sdk": "0a0cce5"
 	},
 	"files": 255,
-	"treeHash": "sha256:2cbf512b1bcedca3616ddfb95218e03bc162c8ded32071f32c8d0281fa873c84"
+	"treeHash": "sha256:d8417153d57bb5ed1af131c80d7bb7b48b264e25020aa01ef47324686755cdc1"
 }

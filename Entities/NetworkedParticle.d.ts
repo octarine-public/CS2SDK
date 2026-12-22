@@ -76,12 +76,16 @@ declare class NetworkedParticle {
 	/**
 	 * When the effect is estimated to end, on the `GameState.RawGameTime` clock: worked out from
 	 * its particle file and the time it was created, or -1 for an effect the file gives no end.
-	 * The file is read when the first effect of that file is asked for this.
+	 * The file is read when the first effect of that file is asked for this, or off the script
+	 * thread as that effect is created once the game SDK has called `SetParticleFilesReadAsync`;
+	 * asked for before that read is done, this reads the file at once.
 	 */
 	public get EndTime(): number
 	/**
 	 * Takes the particle out of {@link Instances} and emits `ParticleDestroyed`. This ends the
-	 * SDK's tracking of the effect only: the effect in the game is left as it is.
+	 * SDK's tracking of the effect only: the effect in the game is left as it is. For an effect
+	 * the server let go of while its particle file is still being read, both wait for that read,
+	 * so `ParticleReleased` comes first.
 	 */
 	public Destroy(): void
 }
