@@ -258,16 +258,26 @@ interface GFXScene {
 	 */
 	KeepImage?(): Nullable<GFXImage>
 }
-/** A scene's kept picture, see {@link GFXScene.KeepImage}. */
+/** A kept scene image or a material preview. Release it with `GFXSDK.DestroyImage(image)`. */
 interface GFXImage {
-	/** The UI texture id to draw it with, the same one its scene had. */
+	/** The UI texture id used to draw this image. */
 	GetTextureId(): number
-	/**
-	 * Whether the id has a picture to draw. It turns false when the picture is lost with the
-	 * graphics device, which a resolution change resets: no scene is left to draw it again, so
-	 * it has to be made anew. Absent on an older host.
-	 */
+
+	/** A kept scene image needs to be recreated after a device reset. */
 	IsValid?(): boolean
+}
+/** The plane fills the image with one UV tile. Each studio owns a rotatable sphere and a floor. */
+type GFXMaterialPreviewShape = "sphere" | "plane" | "studio"
+/** A rendered game material. Live previews are rebuilt after a device reset. */
+interface GFXMaterialPreview extends GFXImage {
+	/** True while queued or rendering. If both methods return false the preview failed. */
+	IsPending(): boolean
+
+	/** True when the texture is ready to draw. */
+	IsValid(): boolean
+
+	/** Rotates a studio sphere in degrees, including while loading. False for static images. */
+	SetRotation?(yaw: number, pitch: number): boolean
 }
 /**
  * What a model's file declares about it: bone names, hitbox sets and bounds, as authored and not

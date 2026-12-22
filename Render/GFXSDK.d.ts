@@ -15,10 +15,20 @@ interface CGFX {
 	get LightDirectional(): number
 	/** A light that shines from one point, as a light's `type`. */
 	get LightPoint(): number
+	/** Maximum simultaneous rotatable previews. Zero on hosts that only support static previews. */
+	get MaxMaterialStudios(): number
 	/** Makes a scene `width` by `height` px. */
 	CreateScene(width: number, height: number): GFXScene
 	/** Destroys the scene; nothing may call through it again. */
 	DestroyScene(scene: GFXScene): void
+	/**
+	 * Queues a 256 px sphere by default. A plane fills the square. Matching static images share a texture.
+	 * Each studio has its own rotation. With up to two relative VPKs the fallback uses only base packages.
+	 * Check IsValid before drawing and call {@link DestroyImage} once per request, even to cancel.
+	 * @example
+	 * const image = GFXSDK.RequestMaterialPreview("materials/carpet/carpet03.vmat", 256, "plane")
+	 */
+	RequestMaterialPreview(path: string, size?: number, shape?: GFXMaterialPreviewShape, archives?: readonly string[]): Nullable<GFXMaterialPreview>
 	/**
 	 * Lets a kept picture go now; nothing may call through it again. On a host built before it the
 	 * collector lets it go when it reaches the picture.
