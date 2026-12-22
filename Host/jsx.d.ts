@@ -139,7 +139,14 @@ declare namespace JSX {
 		 * An image: draws the picture `src` names, one dp per pixel of it unless its style sets a
 		 * size.
 		 */
-		img: RmlImageProps
+		img: RmlImageProps & {
+			/** A rectangle of the source in pixels, as four space-separated values x y width height. */
+			rect?: string
+
+			/** Keeps the texture only for the life of this source on the element. Use for temporary scene slots. */
+			cache?: "none"
+		}
+
 		/** A one-line text field; what the user types arrives through `onChange`. */
 		input: RmlInputProps
 		/** A text field of several lines; what the user types arrives through `onChange`. */

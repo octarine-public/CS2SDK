@@ -34,23 +34,62 @@ type RecursiveMapValue =
 /**
  * Whether a file exists at `path`. `path` is relative and is looked up in the game's files, in
  * every package's `scripts_files/fs` and under the packages root, which
- * {@link __OCT_PACKAGE_ROOT__} paths start from.
+ * {@link __OCT_PACKAGE_ROOT__} paths start from. A relative VPK link selects an entry without
+ * mounting the archive, as in `vpk:maps/de_ancient.vpk:maps/de_ancient/world.vwrld_c`.
+ * Separate nested archives with a colon. Use vpk:base: to search only directory packages.
  */
 declare function fexists(path: string): boolean
+
+/**
+ * Sorted, unique paths in mounted VPKs matching both the case-sensitive prefix and suffix.
+ * A vpk:base: prefix excludes separately mounted archives and is omitted from the results.
+ * A vpk:workshop: prefix searches installed Workshop packages. Results include the archive
+ * name so a matching entry can be opened as a VPK link without mounting the package.
+ * Loose files are skipped. The promise rejects when matching entries exceed 16 MiB.
+ * @example
+ * const files = await listVpkFilesAsync("vpk:base:materials/", ".vmat_c")
+ */
+declare function listVpkFilesAsync(prefix: string, suffix: string): Promise<string[]>
+
+/**
+ * The reference lists for up to 4096 compiled resources, in input order. Each list contains
+ * the paths stored in RERL, including files outside the current search paths. An empty list
+ * means no references and `undefined` means the file or its reference table could not be read.
+ * A worker reads one file at a time. The promise rejects if the entries and names together
+ * exceed 16 MiB. Input paths work as in {@link fexists}.
+ * @example
+ * const [refs] = await getResourceReferencesAsync([path])
+ */
+declare function getResourceReferencesAsync(
+	paths: readonly string[]
+): Promise<Nullable<string[]>[]>
+
 /**
  * The KeyValues of the file at `path`, found as {@link fexists} finds it, or an empty Map when it
  * is missing or nothing in it parses. From a compiled resource (`_c`) the block `block` is read,
- * `"DATA"` by default, named by its four-letter id or given as its index; any other file is read
- * as text KeyValues.
+ * `"DATA"` by default, named by its four-letter id or given as its index. Other files are read
+ * as text KeyValues. Pass up to 256 field names to keep at every level, including the names
+ * of parent blocks. An empty list keeps all fields.
  */
-declare function parseKV(path: string, block?: string | number): RecursiveMap
+declare function parseKV(
+	path: string,
+	block?: string | number,
+	fields?: readonly string[]
+): RecursiveMap
+
 /**
  * The KeyValues in `data`, or an empty Map when nothing in it parses. From a compiled resource
  * (`_c`) the block `block` is read, `"DATA"` by default, named by its four-letter id or given as
  * its index; anything else is read as text KeyValues. Binary data in the result may be a view
- * into `data` rather than a copy.
+ * into `data` rather than a copy. A nonempty `fields` list keeps only those names at every
+ * level. Include parent names and pass at most 256 names.
  */
-declare function parseKV(data: Uint8Array, block?: string | number): RecursiveMap
+declare function parseKV(
+	data: Uint8Array,
+	block?: string | number,
+	fields?: readonly string[]
+): RecursiveMap
+
 /**
  * The binary KeyValues (KV3 or VBKV) `data` starts with, or an empty Map when it starts with
  * neither. It takes a bare block, not a whole compiled resource as {@link parseKV} does. Binary

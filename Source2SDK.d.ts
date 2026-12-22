@@ -32,6 +32,25 @@ declare const Source2SDK: {
 	/** The game's entities. */
 	readonly EntityManager: CEntityManager<INativeEntity>
 	readonly Events: typeof Events
+	/** The current map key, qualified as workshop/id/name if the addon contains this map. */
+	GetCurrentMapKey(): string
+	/**
+	 * Relative VPKs to search for a map resource, in order, before the game's shared files.
+	 * A workshop/id/name key searches the map inside its package, then the package itself.
+	 * Defaults to the current map. Throws if the name is missing or invalid.
+	 */
+	GetMapArchives(name?: string): readonly string[]
+	/**
+	 * Sorted, unique .vmat paths for world geometry. Omit the map name for the current map.
+	 * Use workshop/id/name for Workshop maps and `includeObjects` for entities and their models.
+	 * After the map and its addon, search mounted files as usual or only base packages with `"base"`.
+	 * A model without overrides and only one .vmat reference counts it even without draw calls.
+	 * Maps are read one at a time. Concurrent calls for the same map and scope share a scan.
+	 * The promise rejects for an invalid name or an unreadable world, world node or model.
+	 * @example
+	 * const materials = await Source2SDK.GetMapMaterials()
+	 */
+	GetMapMaterials(name?: string, includeObjects?: boolean, fallback?: "mounted" | "base"): Promise<readonly string[]>
 	/**
 	 * The networked class name a wrapper class was declared under, which is the name the game data
 	 * keys everything by — `AbilityStore`, image resolution, the vdata itself. It is the way back
@@ -40,6 +59,11 @@ declare const Source2SDK: {
 	 * with the first, which is the one on its own declaration.
 	 */
 	GetNameByConstructor(constructor: Constructor<INativeEntity>): Nullable<string>
+	/**
+	 * Whether a .vmat has any of the listed integer features enabled.
+	 * Search the archives in order before mounted files or base packages. Returns false if unreadable.
+	 */
+	HasMaterialFeature(path: string, features: readonly string[], archives?: readonly string[], fallback?: "mounted" | "base"): boolean
 	/** The keys and mouse buttons held down, and where the cursor is. */
 	readonly InputManager: CInputManager
 	readonly InputMessage: typeof InputMessage
