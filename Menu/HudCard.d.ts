@@ -269,6 +269,12 @@ declare namespace MenuSDK {
 		 */
 		FramePx(x: number, y: number, w: number, h: number, radius: number, alpha?: number): void
 		/**
+		 * A pane of liquid glass in screen px, or nothing while the theme's glass is the plain blur:
+		 * `false` then, and the caller lays its frosted backdrop and its fill. It fades by
+		 * {@link HudAlphaScale} as a whole.
+		 */
+		Liquid(x: number, y: number, w: number, h: number, radius: number, glow?: number, carve?: number): boolean
+		/**
 		 * {@link CHudCard.Frame} as a disc: the same glass, the same hairline rim and the same frosted
 		 * backdrop under both, for a badge carrying a glyph instead of a row of readings. A card and a
 		 * badge are one material, so nothing about them has to be kept in step by hand.

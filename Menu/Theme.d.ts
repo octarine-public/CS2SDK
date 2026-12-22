@@ -103,6 +103,11 @@ declare namespace MenuSDK {
 		 */
 		get Glow(): IThemeGlow
 		/**
+		 * How the active scope draws liquid glass, or `undefined` while its glass is the plain blur.
+		 * The surfaces of the menu ask for it through `SdfGlass`.
+		 */
+		get Liquid(): Nullable<IThemeLiquid>
+		/**
 		 * The active scope's corner scale, 0 to 3, 1 by default. Every numeric style property whose
 		 * name ends in `radius` is multiplied by it when written.
 		 */
@@ -179,6 +184,16 @@ declare namespace MenuSDK {
 		 * Theme.SetGlow({ size: 12, strength: 0.4, mode: EGlowColor.Accent, color: "" }, EThemeScope.Panels)
 		 */
 		SetGlow(next: IThemeGlowSeed, scope?: EThemeScope): void
+		/**
+		 * Turns the glass of one scope liquid, drawn as `next` says, or back into the plain blur with
+		 * `undefined`. Its fills and blur come with the palette `BuildPalette` makes of the same seeds.
+		 */
+		SetLiquid(next: Nullable<IThemeLiquid>, scope?: EThemeScope): void
+		/**
+		 * The arguments the host's `glass` shader takes to draw liquid glass filled with `fill` in the
+		 * active scope, `""` while its glass is the plain blur.
+		 */
+		LiquidArgs(fill: string): string
 		/**
 		 * Moves one scope's halo onto another color and tells the glow layers alone, through
 		 * {@link SubscribeGlow}. A color that walks moves several times a second, and a palette

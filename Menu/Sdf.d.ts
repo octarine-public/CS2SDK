@@ -34,6 +34,25 @@ declare namespace MenuSDK {
 	 */
 	function SdfShape(radius: number, fill: string, borderW?: number, borderColor?: string, inset?: number, glowW?: number, glowColor?: string, sweep?: number, from?: number): RmlStyle
 	/**
+	 * The shape as liquid glass: `fill` is the tint over the picture behind, its alpha the share it
+	 * takes, and `args` how the material is drawn, as {@link Theme.LiquidArgs} gives them. The radius
+	 * is absolute, and `inset` and the halo are as in {@link SdfShape}.
+	 */
+	function SdfLiquid(radius: number, fill: string, args: string, inset?: number, glowW?: number, glowColor?: string): RmlStyle
+	/**
+	 * The fill of a glass surface, in a live palette color: liquid glass while the theme wears it,
+	 * which has a light of its own along the edge and takes no border, and {@link SdfRoundedTheme}
+	 * otherwise. The box around the fill carries `Tokens.GlassBlur`, which liquid glass leaves empty.
+	 *
+	 * @example
+	 * <div style={{ borderRadius: Radius, backdropFilter: Tokens.GlassBlur }}>
+	 * 	<div style={SdfGlass(Radius, "GlassBgMenu", 1, "PanelBorder")}>{children}</div>
+	 * </div>
+	 */
+	function SdfGlass(radius: number, fill: keyof IThemePalette, borderW?: number, borderColor?: keyof IThemePalette): RmlStyle
+	/** {@link SdfGlass} in a color of the surface's own, `#rrggbbaa`, its alpha the share it takes. */
+	function SdfGlassFill(radius: number, fill: string, borderW?: number, borderColor?: string): RmlStyle
+	/**
 	 * What a surface has to carry for {@link SdfGlowLayer} to land on it: the layer is placed against
 	 * the surface's own box, and the surface has to open a stacking context of its own or the halo is
 	 * painted before the surface's fill and vanishes under it. Spread it before any positioning of
@@ -91,19 +110,17 @@ declare namespace MenuSDK {
 	 */
 	function SdfPopoverTheme(radius: number): RmlStyle
 	/**
-	 * The same surface as glass: {@link SdfPopoverTheme}'s rim over the theme's own menu glass
-	 * instead of an opaque read of it, so the panel keeps whatever transparency the palette asks
-	 * for. A decorator cannot filter what stands behind it, and an unshaped backdrop filter frosts
-	 * a square, so the box around the fill carries the blur and the raster `border-radius` that
-	 * shapes it - the fill is the one element in, exactly as the driver flyout and the sub-settings
-	 * panel build it. Palette-reactive like every SDF fragment.
+	 * The glass fill of a surface that opens over the menu, as transparent as the palette asks. The
+	 * box around it carries the blur and the raster `border-radius` that shapes it: a decorator cannot
+	 * filter what stands behind it. The menu's own text does, so liquid glass always takes the denser
+	 * tint of `GlassBgMenu`; `fill` and the border are what the plain fill wears.
 	 *
 	 * @example
 	 * <div style={{ borderRadius: Radius, backdropFilter: Tokens.GlassBlur }}>
 	 * 	<div style={SdfPopoverGlass(Radius)}>{children}</div>
 	 * </div>
 	 */
-	function SdfPopoverGlass(radius: number): RmlStyle
+	function SdfPopoverGlass(radius: number, fill?: keyof IThemePalette, borderW?: number, borderColor?: keyof IThemePalette): RmlStyle
 	/** SdfRounded with live theme palette colors, resolved at call time. */
 	function SdfRoundedTheme(radius: number, fill: keyof IThemePalette, borderW?: number, borderColor?: keyof IThemePalette): RmlStyle
 }

@@ -19,6 +19,8 @@ declare namespace MenuSDK {
 	function WriteFmt(element: HTMLElement, name: string, value: number, suffix: string): void
 	/** Writes a ready-made value when it differs from the last one written. */
 	function WriteStyle(element: HTMLElement, name: string, value: string): void
+	/** Takes a property written before off the element, which then has its inherited or sheet value. */
+	function ClearStyle(element: HTMLElement, name: string): void
 	/**
 	 * Scrolls the element's content `value` px to the left when that differs from the last scroll
 	 * written. RmlUi holds it inside the overflow the content has at the time, so a run whose text

@@ -67,6 +67,18 @@ declare namespace MenuSDK {
 		 * with `sdf` or `ellipse` only.
 		 */
 		start?: number
+		/**
+		 * Draws the shape as liquid glass, in place of a {@link blur} behind it: how the material is
+		 * drawn, as `Theme.LiquidArgs` gives it, with {@link color} as the tint. It has a light of its
+		 * own along the edge and draws no {@link borderWidth}. `sdf` only.
+		 */
+		liquid?: string
+		/**
+		 * How strongly a shape of {@link liquid} glass is drawn, 0 to 1, in place of the fade of its
+		 * surface, which it follows when omitted. A fade belongs here and not in the color: the alpha
+		 * of the color is the share of the tint. Read with `liquid` only.
+		 */
+		opacity?: number
 	}
 	/**
 	 * A run of text in a box it is laid out inside, rather than at a computed corner. Centring it by

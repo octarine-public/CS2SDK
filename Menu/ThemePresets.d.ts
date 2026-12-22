@@ -60,6 +60,15 @@ declare namespace MenuSDK {
 		GlowSize?: number
 		/** How much of the accent the glow keeps, 0..1. Omitted means the default strength. */
 		GlowStrength?: number
+		/**
+		 * Whether glass is liquid: it bends what stands behind it at its edges instead of only
+		 * blurring it. The tint of {@link IThemeSeeds.LiquidLook} then takes the place of
+		 * {@link IThemeSeeds.Opacity} and its blur that of {@link IThemeSeeds.GlassBlur}, which the
+		 * theme goes back to on a host that cannot draw it. Omitted means plain blur.
+		 */
+		Liquid?: boolean
+		/** How the liquid glass is drawn. Omitted means {@link DefaultLiquid}. */
+		LiquidLook?: IThemeLiquid
 	}
 	/**
 	 * The seeds of the theme a fresh menu wears and a reset puts back, the "Default Blur" preset. A
@@ -142,6 +151,16 @@ declare namespace MenuSDK {
 	 * CarryThemeLogo(worn.menu, menu)
 	 */
 	function CarryThemeLogo(from: IThemeSnapshot, to: IThemeSnapshot): void
+	/**
+	 * `theme` seen through the glass of the `worn` seeds: a ready-made theme is a set of colors, and
+	 * the liquid glass they are seen through stays the one the user picked. A theme that says how
+	 * its own glass is drawn keeps it, and glass that came with a ready-made theme leaves with it.
+	 * `theme` itself comes back when there is nothing to carry.
+	 *
+	 * @example
+	 * const theme = WithWornGlass(preset.theme, ScopeThemeOf(scope).seeds)
+	 */
+	function WithWornGlass(theme: IThemeSnapshot, worn: IThemeSeeds): IThemeSnapshot
 	/** How far the side pieces of a two-colored logo are faded from its arrow, 0..1. */
 	const LogoSecondFade = 0.4
 	/**
@@ -160,7 +179,8 @@ declare namespace MenuSDK {
 	/**
 	 * Whether two sets of seeds make the same theme. Colors are compared with their alpha, the
 	 * blur to the dp and opacity, radius, text scale and glow strength to the percent; an omitted
-	 * seed counts as its default, and the glow's reach and strength only while it is on.
+	 * seed counts as its default, and the glow's reach and strength and the look of liquid glass only
+	 * while they are on.
 	 */
 	function seedsEqual(a: IThemeSeeds, b: IThemeSeeds): boolean
 	/**
@@ -184,6 +204,11 @@ declare namespace MenuSDK {
 		readonly theme: IThemeSnapshot
 		/** What the glow lights with. Omitted means the accent, as a fresh theme does. */
 		readonly glow?: IThemeGlowStyle
+		/**
+		 * The moment the gallery stops marking the preset as new, by the clock of the user's
+		 * machine. Omitted means it is not marked.
+		 */
+		readonly newUntil?: Date
 	}
 	/**
 	 * The built-in themes, in the order the gallery shows them: the default and its glass twin,
@@ -212,12 +237,15 @@ declare namespace MenuSDK {
 	 * themes come off disk as `unknown`, and half a theme is worse than none.
 	 */
 	function IsThemeSeeds(value: unknown): value is IThemeSeeds
+	/** The look of the glass `seeds` ask for, while it is liquid and the host can draw it. */
+	function LiquidOf(seeds: IThemeSeeds): Nullable<IThemeLiquid>
 	/**
 	 * The palette `seeds` make. Fills come from the background and surface colors at the seed
 	 * opacity and edges from the surface and border colors at its square, each text tier is the text
 	 * color at its own opacity, and the danger, status and new-setting colors keep their default
 	 * hue, shifted in lightness until they read on the background. `LockedMark` and `DangerBorder`
-	 * keep their {@link DefaultPalette} values.
+	 * keep their {@link DefaultPalette} values. Liquid glass fills with its own tint in place of the
+	 * opacity and leaves `GlassBlur` at `none`: the material blurs what stands behind it itself.
 	 */
 	function BuildPalette(seeds: IThemeSeeds): IThemePalette
 }

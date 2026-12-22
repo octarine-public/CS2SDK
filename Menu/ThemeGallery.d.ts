@@ -42,6 +42,8 @@ declare namespace MenuSDK {
 		badge?: EThemeBadge
 		/** Whether the theme carries the independent Blur chip. */
 		blur?: boolean
+		/** Whether the name row marks the theme as new. */
+		fresh?: boolean
 		/**
 		 * Everything that can be done to this theme, as rows of one menu: a card is a picture of a
 		 * theme first, and a strip of icon buttons over it costs more to read than it saves. The

@@ -268,6 +268,12 @@ declare function SetRMLAnalyticClip(
 declare function RMLAnalyticClipFilter(): string
 
 /**
+ * The version of the `shader("glass …")` decorator the host draws liquid glass with, 0 when it
+ * was built without it. A host predating it has no such function, so feature-detect.
+ */
+declare function RMLGlassVersion(): number
+
+/**
  * Menu scale multiplier folded into the native dp ratio, so dp layout and fonts
  * rasterize at the effective size instead of being resampled by a transform.
  * Also the capability marker for native-scaled layout: without it MenuScale() is 1.
