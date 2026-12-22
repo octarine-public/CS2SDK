@@ -11,6 +11,11 @@ declare namespace MenuSDK {
 	function cssAlpha(hex: string, alpha: number): string
 	/** The hue circle laid out left to right, as a decorator: what a rainbow shows while it stands still. */
 	const HueGradient = "linear-gradient(to right, #ff0000, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000)"
+	/** The colors of {@link HueGradient} and where along the ramp each stands, 0 to 1. */
+	const HueStops: readonly {
+		readonly hex: string
+		readonly at: number
+	}[]
 	/** A gradient's two colours laid out left to right, as a decorator: what it shows while it stands still. */
 	function gradientDecorator(from: Color, to: Color): string
 	/**

@@ -19,7 +19,22 @@ declare namespace MenuSDK {
 		saturation: number
 		/** How far the picture behind is toned down for the text over it, 0 to 1. */
 		dimming: number
+		/** The shape of the switches. Omitted means {@link ELiquidSwitch.Wide}. */
+		switches?: ELiquidSwitch
 	}
+	/** The shapes a switch takes under liquid glass, in the order the picker lists them. */
+	const enum ELiquidSwitch {
+		/** A wide knob that swells into a glass drop as it is held or crosses over. */
+		Wide = 0,
+		/** The menu's own round knob and track, the knob swelling the same way. */
+		Round = 1,
+		/** The switch of a theme without liquid glass. */
+		Plain = 2
+	}
+	/** Display names of {@link ELiquidSwitch}, indexed by it. */
+	const LiquidSwitchNames: readonly string[]
+	/** The values of {@link IThemeLiquid} the material is made of, each a number of its own range. */
+	type LiquidKey = Exclude<keyof IThemeLiquid, "switches">
 	/** The ready-made looks of liquid glass, in the order the picker lists them. */
 	const enum ELiquidStyle {
 		/** The designed look: a light tint over a soft blur. */
@@ -54,19 +69,26 @@ declare namespace MenuSDK {
 		/** From untouched to as far from the text as the glass goes. */
 		readonly dimming: readonly [0, 1]
 	}
-	/** The names of the values of {@link IThemeLiquid}. */
-	const LiquidKeys: (keyof IThemeLiquid)[]
+	/** The names of the values the material is made of. */
+	const LiquidKeys: LiquidKey[]
 	/**
 	 * The tint of a surface that opens over the menu itself, denser than `liquid`'s own by half of
 	 * what it lets through: rows of text stand behind it, and the ones over it have to win.
 	 */
 	function PopoverTint(liquid: IThemeLiquid): number
-	/** Whether two looks are the same: the blur and the edge to the dp, the rest to the percent. */
+	/** The shape `liquid` gives a switch. */
+	function LiquidSwitchOf(liquid: Nullable<IThemeLiquid>): ELiquidSwitch
+	/**
+	 * Whether two looks are the same: the shape of the switches, the blur and the edge to the dp, the
+	 * rest to the percent.
+	 */
 	function LiquidEqual(a: IThemeLiquid, b: IThemeLiquid): boolean
-	/** The ready-made look these values make, or {@link ELiquidStyle.Custom}. */
+	/** The ready-made look these values make whatever the switches, or {@link ELiquidStyle.Custom}. */
 	function LiquidStyleOf(liquid: IThemeLiquid): ELiquidStyle
 	/** Whether the host draws liquid glass. Without it a theme that wears it falls back to blur. */
 	function LiquidSupported(): boolean
+	/** Whether the host draws the thumbs of controls as glass. Without it they keep their plain faces. */
+	function LensSupported(): boolean
 	/**
 	 * The part of the host's `glass` shader that says how the material is drawn, for a surface whose
 	 * own color is `light` or dark: the picture behind is toned down away from the text over it, so

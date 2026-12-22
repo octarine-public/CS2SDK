@@ -55,7 +55,10 @@ declare namespace MenuSDK {
 		public OnWheel(event: Event): void
 		/** Starts dragging the thumb on a left-button press and stops the event; others pass on. */
 		public OnThumbDown(event: Event): void
-		/** Tells the area whether the cursor is over it; the thumb shows while it is. */
+		/**
+		 * Tells the area whether the cursor is over it; the thumb shows while it is, and on while a
+		 * drag begun over the area has the cursor.
+		 */
 		public OnHover(hovered: boolean): void
 		/** Tells the area whether the cursor is over the thumb, which lights up while it is. */
 		public OnThumbHover(hovered: boolean): void

@@ -274,6 +274,22 @@ declare function RMLAnalyticClipFilter(): string
 declare function RMLGlassVersion(): number
 
 /**
+ * How many controls the `shader("lens <slot>")` decorator can draw at once. A host predating the
+ * decorator has no such function, so feature-detect.
+ */
+declare function RMLLensSlotCount(): number
+
+/**
+ * Fills one slot of the `lens` decorator, which draws a control's rail with its thumbs and bends
+ * the rail under a raised one. `data` holds 24 vec4s, lengths in dp and colors straight, 0 to 1:
+ * 0 pad, rail height, rail radius, lead; 1 fill mode, fill amount, steps, stop count; 2 and 3 a
+ * thumb each: place, half width, half height, clearness; 4 bend, bevel, light, dispersion;
+ * 5 rail; 6 fill; 7 knob; 8 dot rgb, ghost; 9 hatch; 10 low, high, thumb roundness, shrink; from 11
+ * on the stops, rgb and place. A shorter array is ignored.
+ */
+declare function SetRMLLens(slot: number, data: Float32Array): void
+
+/**
  * Menu scale multiplier folded into the native dp ratio, so dp layout and fonts
  * rasterize at the effective size instead of being resampled by a transform.
  * Also the capability marker for native-scaled layout: without it MenuScale() is 1.

@@ -46,6 +46,9 @@ declare namespace MenuSDK {
 		retainHover?: boolean
 		onClick?: (event: Event) => void
 		onPress?: (event: Event) => void
+		onMove?: (event: Event) => void
+		onLeave?: () => void
+		onRelease?: () => void
 		below?: React.ReactNode
 		children?: React.ReactNode
 	}): React.ReactElement
@@ -77,6 +80,31 @@ declare namespace MenuSDK {
 		entry: DescriptionEntry
 		divider: boolean
 	}): React.ReactElement
+	/** What an element that is a switch, or holds one, listens to; see {@link useSwitchHold}. */
+	interface ISwitchHold {
+		/** Takes the press, raising the knob. */
+		readonly onMouseDown: (event: Event) => void
+		/** Carries the knob along. */
+		readonly onMouseMove: Nullable<(event: Event) => void>
+		/** Keeps the hold while the cursor is away. */
+		readonly onMouseOut: (event: Event) => void
+		/** Lets the knob go, or opens the control's context menu for the right button. */
+		readonly onMouseUp: (event: Event) => void
+		/** Turns the switch over. */
+		readonly onClick: (event: Event) => void
+	}
+	/**
+	 * The hold a press has on a {@link SwitchFace} that stands on its own rather than on a control's
+	 * row: a click calls `flip`, and so does a drag of the glass knob to the other side, for which
+	 * the button may be let go anywhere. The first value goes to the switch as its `grip`, the second
+	 * is spread on the element that takes the clicks. With an `entry`, a locked one offers its
+	 * release instead and the right button opens its context menu.
+	 *
+	 * @example
+	 * const [grip, hold] = useSwitchHold(() => setOn(!on))
+	 * return <div {...hold}><SwitchFace on={on} grip={grip} /></div>
+	 */
+	function useSwitchHold(flip: () => void, entry?: ToggleEntry): [LensGrip, ISwitchHold]
 	/**
 	 * The switch itself, detached from any entry: the same track, knob, classes and easing the
 	 * menu's toggle rows wear, driven by a plain boolean — for a surface whose state lives
@@ -86,6 +114,10 @@ declare namespace MenuSDK {
 		on: boolean
 		inert?: boolean
 		scope?: EThemeScope
+		/** The hold of the row the switch stands on, which lets a press raise its glass knob. */
+		grip?: LensGrip
+		/** What the switch stands for: its knob then travels on when a change of theme draws it anew. */
+		owner?: object
 		style?: RmlStyle
 	}): React.ReactElement
 	/**
@@ -95,6 +127,8 @@ declare namespace MenuSDK {
 	 */
 	function ToggleTrack(props: {
 		entry: ToggleEntry
+		/** The hold of the row the switch stands on. */
+		grip?: LensGrip
 		style?: RmlStyle
 	}): React.ReactElement
 	/**

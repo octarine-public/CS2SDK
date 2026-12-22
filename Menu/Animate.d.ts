@@ -92,11 +92,55 @@ declare namespace MenuSDK {
 	 * this.reveal = Math.min(this.reveal + step, 1)
 	 */
 	function MotionStep(elapsed: number, duration: number, scope: EThemeScope): number
+	/** Something that moves by itself: {@link StartMotion} has it ticked once a menu frame. */
+	interface IMotion {
+		/** Moves it to where it stands at `now`, on the `hrtime()` clock. */
+		Tick(now: number): void
+		/** Stops it where it stands; called when a tick of it throws. */
+		Cancel(): void
+	}
+	/** Ticks `motion` every menu frame from now on; `false` when it already was. */
+	function StartMotion(motion: IMotion): boolean
+	/** Ends the ticks {@link StartMotion} began. Does nothing for a motion that is not running. */
+	function StopMotion(motion: IMotion): void
+	/**
+	 * A number pulled towards a target by a damped spring, for a motion whose target changes while it
+	 * runs: the speed it has carries over. Its owner steps it, usually from {@link IMotion.Tick}.
+	 *
+	 * @example
+	 * const press = new MenuSDK.Spring(0, 16, 0.6)
+	 * press.Target = 1
+	 * press.Step(1 / 60)
+	 */
+	class Spring {
+		/** How fast it answers, in radians a second. */
+		public Rate: number
+		/** How hard it is braked: 1 stops on the target, less overshoots it. */
+		public Damping: number
+		/** Where it stands. */
+		public Value: number
+		/** How fast it moves, in units a second. */
+		public Velocity: number
+		/** Where it is pulled to. */
+		public Target: number
+		/** Starts it at rest at `initial`. */
+		constructor(initial: number, 
+		/** How fast it answers, in radians a second. */
+		Rate: number, 
+		/** How hard it is braked: 1 stops on the target, less overshoots it. */
+		Damping: number)
+		/** Whether it has yet to come to rest on the target. */
+		public get Moving(): boolean
+		/** Puts it on the target at once, at rest. */
+		public Land(): void
+		/** Moves it by `seconds`; a step of any length lands where many short ones would. */
+		public Step(seconds: number): void
+	}
 	/**
 	 * A number moved towards a target over time, each step handed to the `apply` it was built with.
 	 * Every running tween advances once a menu frame.
 	 */
-	class Tween {
+	class Tween implements IMotion {
 		/**
 		 * A value that eases towards a target, applied at most once per frame. `apply` runs with
 		 * `scope` active, so a fill that reads the theme paints the surface the tween belongs to
@@ -141,8 +185,8 @@ declare namespace MenuSDK {
 		public Tick(now: number): void
 	}
 	/**
-	 * Advances every running {@link Tween} to `now`, on the `hrtime()` clock. A tween that throws on
-	 * its step is cancelled. The menu calls it once a frame.
+	 * Advances every running {@link Tween} and {@link IMotion} to `now`, on the `hrtime()` clock. One
+	 * that throws on its step is cancelled. The menu calls it once a frame.
 	 */
 	function tickTweens(now: number): void
 	/** How {@link PopIn} brings an element in. */
