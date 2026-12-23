@@ -12,4 +12,9 @@ declare class UniformRandomStream {
 	constructor(seed: number)
 	/** The next float in `[low, high)`. */
 	public RandomFloat(low: number, high: number): number
+	/**
+	 * The next whole number from `low` to `high`, both included; `low`, with nothing drawn, where
+	 * `high` is not above it or is more than 2147483647 above it.
+	 */
+	public RandomInt(low: number, high: number): number
 }

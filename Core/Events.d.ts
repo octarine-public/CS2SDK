@@ -67,7 +67,6 @@ interface EventsMap {
 	ServerTick: [
 		tick: number,
 		hostComputationTime: number,
-		hostFrameTimeStdDeviation: number,
 		hostComputationTimeStdDeviation: number,
 		legacyHostLoss: number,
 		hostUnfilteredFrameTime: number,
@@ -464,7 +463,7 @@ interface EventsMap {
 	 * `GameState.CurrentServerTick` holds from here on; the other arguments are the message's
 	 * fields of the same names, 0 or `""` where it has none.
 	 */
-	ServerTick: [tick: number, host_computationtime: number, host_frametime_std_deviation: number, host_computationtime_std_deviation: number, legacy_host_loss: number, host_unfiltered_frametime: number, hltv_replay_flags: number, expected_long_tick: number, expected_long_tick_reason: string, host_frame_dropped_pct_x10: number, host_frame_irregular_arrival_pct_x10: number]
+	ServerTick: [tick: number, host_computationtime: number, host_computationtime_std_deviation: number, legacy_host_loss: number, host_unfiltered_frametime: number, hltv_replay_flags: number, expected_long_tick: number, expected_long_tick_reason: string, host_frame_dropped_pct_x10: number, host_frame_irregular_arrival_pct_x10: number]
 	/**
 	 * The server started a sound event whose name the SDK resolved. `source_ent` is the entity it
 	 * plays from, `undefined` when the client has none at the index sent. `position` is (0, 0, 0),
