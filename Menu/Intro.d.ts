@@ -10,7 +10,10 @@ declare namespace MenuSDK {
 	 * forgets them when `frame` is `undefined`.
 	 */
 	function SetIntroStage(frame: Nullable<HTMLElement>, veil: Nullable<(shown: number) => void>): void
-	/** Plays the intro again over the open window. Does nothing while the window is closed. */
+	/**
+	 * Plays the intro again over the open window, in the scene that did not play last. Does nothing
+	 * while the window is closed.
+	 */
 	function ReplayIntro(): void
 	/**
 	 * Registers `element` as the part of the window `key` names, or forgets the part when `element`
@@ -55,12 +58,11 @@ declare namespace MenuSDK {
 	 */
 	function AbortIntro(): void
 	/**
-	 * Plays the intro over `frame`: the window's content is veiled through `veil` so only its
-	 * themed glass shows, the logo fades in there at four times its size in the theme's logo colors,
-	 * then shrinks into the top-left corner before the veil lifts and the registered parts fade in.
-	 * A logo that wears its festive hat fades in with it on, the hat settling into place.
-	 * `veil` gets how much of the content shows, 0 to 1, and ends on 1. {@link TickIntro} moves it
-	 * on. Does nothing while one is running.
+	 * Plays the intro over `frame` in one of the scenes of `IntroScenes`, picked at random the first
+	 * time and in turn after that; a press plays the rest fast. On a host that cannot draw them the
+	 * logo fades in over the veiled window and shrinks into its corner. Then the registered parts come
+	 * up, and the logo's festive hat lands. `veil` gets how much of the content shows, 0 to 1.
+	 * {@link TickIntro} moves it on. Does nothing while one is running.
 	 */
 	function PlayIntro(frame: HTMLElement, veil: (shown: number) => void): void
 	/** Advances a running intro to `now`, read from `hrtime()`. Call it every frame. */

@@ -280,6 +280,14 @@ declare function RMLGlassVersion(): number
 declare function RMLLensSlotCount(): number
 
 /**
+ * The version of the `shader("intro <slot>")` decorator the host draws the light of the menu's
+ * first-launch intro with. {@link SetRMLLens} feeds it: the window's shape, its edge light and
+ * smoke, the wave, the logo and two colors. A host predating it has no such function, so
+ * feature-detect.
+ */
+declare function RMLIntroVersion(): number
+
+/**
  * Fills one slot of the `lens` decorator, which draws a control's rail with its thumbs and bends
  * the rail under a raised one. `data` holds 24 vec4s, lengths in dp and colors straight, 0 to 1:
  * 0 pad, rail height, rail radius, lead; 1 fill mode, fill amount, steps, stop count; 2 and 3 a

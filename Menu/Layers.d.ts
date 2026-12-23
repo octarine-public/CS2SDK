@@ -29,6 +29,13 @@ declare namespace MenuSDK {
 		/** Invisible document used only for intrinsic resource measurements. */
 		readonly measure: HTMLElement
 	}
+	/** A document {@link OpenStageLayer} opened. */
+	interface StageLayer {
+		/** Its full-screen root, which takes no pointer itself. */
+		readonly root: HTMLElement
+		/** Takes the document down with everything in it. */
+		readonly Close: () => void
+	}
 	/**
 	 * Bumped whenever the layers are built or torn down. Style sheets key on it: a sheet synced
 	 * before the layer documents existed has to land on them once they do.
@@ -48,6 +55,12 @@ declare namespace MenuSDK {
 	 * document, in the same order.
 	 */
 	function Layers(): LayerSet
+	/**
+	 * Opens a document of its own at `z` for something that plays over the menu for a moment: what
+	 * moves in it never lays the menu out again. Answers `undefined` on a host without layer
+	 * documents. {@link ResetLayers} closes it with the layers.
+	 */
+	function OpenStageLayer(z: string): Nullable<StageLayer>
 	/** Whether the menu's own panels currently stand in front of the menu window. */
 	function IsMenuPanelsFront(): boolean
 	/**
