@@ -12,6 +12,8 @@ declare namespace MenuSDK {
 	 * toggle.Lit = hovered
 	 * const w = MenuSDK.hudW(MenuSDK.CHudSwitch.FaceWidth)
 	 * toggle.Draw({ x, y, w, h: MenuSDK.hudH(MenuSDK.CHudSwitch.Height) }, hrtime())
+	 * // on a left press that landed on the switch
+	 * MenuSDK.CHudSwitch.Take(() => (enabled = !enabled))
 	 */
 	class CHudSwitch {
 		/** Width of the plain pill and of the round glass one, in dp. */
@@ -28,6 +30,17 @@ declare namespace MenuSDK {
 		 */
 		public static get FaceWidth(): number
 		/**
+		 * Answers a left press that landed on a switch. The glass switch under the cursor is held as the
+		 * menu's is: its knob is raised and goes by the cursor until the button is up, and `flip` runs
+		 * then, for a click or for a knob dragged to the other side. Anywhere else, as on a plain switch,
+		 * `flip` runs at once.
+		 */
+		public static Take(flip: () => void): void
+		/** The left button is up: the switch held by {@link Take} settles. The menu calls it. */
+		public static Release(): void
+		/** Whether the point `x`, `y`, in px, is on the switch as last drawn in glass. */
+		public Under(x: number, y: number): boolean
+		/**
 		 * The switch in `box`, in px, at `now`, in ms, as `On` and `Lit` have it - flipped since the
 		 * last frame, it eases there.
 		 */
@@ -35,4 +48,9 @@ declare namespace MenuSDK {
 		/** Stands it at once where `On` says: its card came up, nothing to ease from. */
 		public Place(): void
 	}
+	/**
+	 * Joins the release of a switch held by {@link CHudSwitch.Take} to the host's mouse, ahead of every
+	 * script's own listeners. The bootstrap calls it once the menu is up.
+	 */
+	function SetupHudSwitches(): void
 }
