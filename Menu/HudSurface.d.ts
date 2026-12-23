@@ -74,9 +74,15 @@ declare namespace MenuSDK {
 		 */
 		liquid?: string
 		/**
-		 * How strongly a shape of {@link liquid} glass is drawn, 0 to 1, in place of the fade of its
-		 * surface, which it follows when omitted. A fade belongs here and not in the color: the alpha
-		 * of the color is the share of the tint. Read with `liquid` only.
+		 * Draws a control's lens over the whole quad in place of any fill: `LensRail.Decorator`, whose
+		 * shader takes its colors and its thumbs from the lens itself. The quad reaches `LensPad` dp
+		 * past the control on every side.
+		 */
+		lens?: string
+		/**
+		 * How strongly a shape of {@link liquid} glass or a {@link lens} is drawn, 0 to 1, in place of
+		 * the fade of its surface, which it follows when omitted. A fade belongs here and not in the
+		 * color: the alpha of the color is the share of the tint. Read with those two only.
 		 */
 		opacity?: number
 	}

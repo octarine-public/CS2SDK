@@ -3,17 +3,18 @@ declare namespace MenuSDK {
 	/**
 	 * The menu's own switch drawn on a HUD card: a 28 by 18 dp pill in the theme's "SwitchOff" colour
 	 * that the accent washes over as it turns on, and a 14 dp knob sliding from 2 dp to 12 dp in, both
-	 * eased over the menu's fade. Keep one per switch: it holds `On`, `Lit` and where its easing
-	 * stands.
+	 * eased over the menu's fade. While the theme wears liquid glass it is the menu's glass switch
+	 * instead, in the shape the theme picks: the wide one where the box has {@link CHudSwitch.FaceWidth}
+	 * for it, else the round one. Keep one per switch: it holds `On`, `Lit` and where its easing stands.
 	 * @example
 	 * const toggle = new MenuSDK.CHudSwitch()
 	 * toggle.On = enabled
 	 * toggle.Lit = hovered
-	 * const w = MenuSDK.hudW(MenuSDK.CHudSwitch.Width)
+	 * const w = MenuSDK.hudW(MenuSDK.CHudSwitch.FaceWidth)
 	 * toggle.Draw({ x, y, w, h: MenuSDK.hudH(MenuSDK.CHudSwitch.Height) }, hrtime())
 	 */
 	class CHudSwitch {
-		/** Width of the pill, in dp. */
+		/** Width of the plain pill and of the round glass one, in dp. */
 		public static readonly Width = 28
 		/** Height of the pill, in dp; {@link Draw} scales the switch to the height of its box. */
 		public static readonly Height = 18
@@ -21,6 +22,11 @@ declare namespace MenuSDK {
 		public On: boolean
 		/** Whether the knob wears a rim in the accent, the mark of a switch under the cursor. */
 		public Lit: boolean
+		/**
+		 * Width of the switch the active theme draws, in dp: {@link Width}, or more for the wide glass
+		 * one. Read it with the card's surface active, in whose theme the switch is drawn.
+		 */
+		public static get FaceWidth(): number
 		/**
 		 * The switch in `box`, in px, at `now`, in ms, as `On` and `Lit` have it - flipped since the
 		 * last frame, it eases there.
