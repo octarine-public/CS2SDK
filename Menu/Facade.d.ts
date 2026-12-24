@@ -349,6 +349,17 @@ declare namespace MenuSDK {
 		public get Inline(): boolean
 		public set Inline(value: boolean)
 		/**
+		 * The share of its row the rail of an {@link Inline} slider takes, 0 to 1, so the rails of
+		 * sliders stacked in one column start and end together whatever their names are; a name the
+		 * rest of the row cannot hold scrolls while the row is hovered. `undefined`, as it starts,
+		 * lets each rail take the room its own name leaves.
+		 * @example
+		 * size.Inline = true
+		 * size.InlineShare = 0.3
+		 */
+		public get InlineShare(): Nullable<number>
+		public set InlineShare(value: Nullable<number>)
+		/**
 		 * A live line under the rail naming what the value the slider stands at means - the
 		 * risk tier it falls in, the cost it buys, the range the number lands in. It
 		 * rides the slider's own row, so nothing is drawn between the two and the pair reads as

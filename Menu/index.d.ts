@@ -12,6 +12,18 @@ declare namespace MenuSDK {
 	 */
 	const RowSurface: React.Context<StyleColor>
 	/**
+	 * A reading the value fields of the sliders under it are sized for wherever it is longer than
+	 * their own widest. A host stacking sliders in a column hands down the longest of theirs
+	 * ({@link SliderWidestReading}), so every field is as wide and every rail ends at the same
+	 * place. Empty, as it starts, leaves each field as wide as its own slider needs.
+	 *
+	 * @example
+	 * <SliderReadingRoom.Provider value={longest}>
+	 * 	{sliders.map(slider => RenderControl(slider.entry, false))}
+	 * </SliderReadingRoom.Provider>
+	 */
+	const SliderReadingRoom: React.Context<string>
+	/**
 	 * The colour of the mark beside a control's name, `""` for none. A mark colour token set on the
 	 * control comes first. Otherwise a control saved to the config is marked "new" while its
 	 * `FirstTime` holds and `MenuFlags.DrawMarksNew` is on, and "changed" while it, or anything shown
@@ -140,6 +152,11 @@ declare namespace MenuSDK {
 		divider: boolean
 		nested?: boolean
 	}): React.ReactElement
+	/**
+	 * The longest reading `entry` shows anywhere in its range, digits as zeros and its suffix on:
+	 * what its value field is sized for.
+	 */
+	function SliderWidestReading(entry: SliderEntry): string
 	/**
 	 * The row of a slider: its name, the value field and the rail, with the slider's note under it.
 	 * A left-button press anywhere on the row moves the value to the pointer and drags it; a number

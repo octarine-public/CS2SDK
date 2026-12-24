@@ -27,6 +27,18 @@ declare class CWorldDraw {
 	 */
 	public Polyline(points: readonly Vector3[], color: Color, width?: number, closed?: boolean, entity?: number): void
 	/**
+	 * Whether the client draws {@link Glow}. On one that does not, a glow is skipped.
+	 */
+	public get HasGlow(): boolean
+	/**
+	 * A soft light along the segments through 2 to 4096 points: `color` on the line, fading to
+	 * nothing `radius` pixels away from it, at most 128. Draw the line itself over it.
+	 * @example
+	 * WorldDraw.Glow(path, new Color(110, 220, 160, 150), 12)
+	 * WorldDraw.Polyline(path, new Color(110, 220, 160), 3)
+	 */
+	public Glow(points: readonly Vector3[], color: Color, radius: number, closed?: boolean, entity?: number): void
+	/**
 	 * A disc flat on the ground plane through `center`, filled with `fill` and outlined with a
 	 * `strokeWidth`-pixel `stroke` centred on its edge. Perspective-correct at any camera angle.
 	 * @example

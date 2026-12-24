@@ -16,8 +16,7 @@ interface KnifeAttackState {
 	 */
 	firstSwing: boolean
 	/**
-	 * The time a slash next counts as a first swing: 0.4 seconds and one tick after its
-	 * cooldown ends.
+	 * The first whole tick more than 0.4 seconds after the primary cooldown tick, in seconds.
 	 */
 	firstSwingReady: number
 }

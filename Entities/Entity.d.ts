@@ -43,16 +43,14 @@ declare class Entity {
 	public readonly MoveType: EMoveType
 	/**
 	 * Whether a shot traced from the camera to the middle of one of the entity's hitboxes lands
-	 * on it, as `PlayerPawn.UpdateVisibility` last found. Outside a pause the SDK refreshes every
-	 * player pawn once a server tick; the local pawn, a dead or dormant one and any other kind
-	 * of entity read false.
+	 * on it. Only a player pawn is ever asked: any other kind of entity reads false.
 	 */
-	public IsVisibleRay: boolean
+	public get IsVisibleRay(): boolean
 	/**
 	 * Whether, on top of {@link IsVisibleRay}, the line from the camera to where that shot landed
 	 * is clear of smoke and of anything else that blocks sight. Refreshed together with it.
 	 */
-	public IsVisibleRayMask: boolean
+	public get IsVisibleRayMask(): boolean
 	/** Whether the entity still exists; false from the moment it is destroyed. */
 	public IsValid: boolean
 	/** The server's network class name for the entity, such as `CCSPlayerPawn`. */

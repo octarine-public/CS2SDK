@@ -96,6 +96,14 @@ declare class PlayerPawn extends Entity {
 	 * `m_hActiveWeapon`, `undefined` while that handle names no entity on this client.
 	 */
 	public get ActiveWeapon(): Nullable<WeaponBase> | null
+	/**
+	 * Whether a shot traced from the camera to the middle of one of the pawn's hitboxes lands on
+	 * it. While a frame draws it is traced on the first read of a server tick. A read at any other
+	 * time answers what the last frame found; the first in ten seconds may find nothing traced
+	 * lately and read false. The local pawn and a dead or dormant one read false.
+	 */
+	public get IsVisibleRay(): boolean
+	public get IsVisibleRayMask(): boolean
 	/** Refreshes visibility against posed hitboxes; smoke visibility requires the same unobstructed ray. */
 	public UpdateVisibility(camera?: Vector3): void
 }

@@ -57,6 +57,27 @@ interface CChams {
 	 * negative style stops the slot drawing.
 	 */
 	SetLagPoseStyle(slot: number, style: number, visibleColor: number, invisibleColor: number): void
+	/**
+	 * Draws `entity`'s model once more, skinned by `matrices` (see {@link SkinningOf}), for
+	 * `lifetimeMs` in the style {@link SetLagPoseStyle} gave `slot`. A slot holds one pose per
+	 * entity, so a new one replaces the last. False when the host refused it.
+	 * @example
+	 * const matrices = ChamsSDK.SkinningOf(pawn)
+	 * if (matrices !== undefined) {
+	 * 	ChamsSDK.DrawLagPose(pawn, 3, matrices, 5000)
+	 * }
+	 */
+	DrawLagPose(entity: Entity, slot: number, matrices: Float32Array, lifetimeMs: number): boolean
+	/** Takes down the pose {@link DrawLagPose} left drawing for `entity` in `slot`. */
+	RemoveLagPose(entity: Entity, slot: number): void
+	/** Takes down every pose {@link DrawLagPose} left drawing. */
+	RemoveLagPoses(): void
+	/**
+	 * The matrices that stand `entity`'s model in the pose it is drawn in right now, for
+	 * {@link DrawLagPose}: a world space 3x4 matrix per bone, row by row. Nothing while its
+	 * skeleton is unknown, past 128 bones, or when a read fails.
+	 */
+	SkinningOf(entity: Entity): Nullable<Float32Array>
 	/** Outlines the entity whose custom id is `entity` in `color`; a color with alpha 0 removes it. */
 	SetEntityGlow(entity: number, color: number): void
 }

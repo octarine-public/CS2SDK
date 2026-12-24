@@ -783,6 +783,11 @@ declare namespace MenuSDK {
 		/** Whether the rail rides the row beside the label instead of hanging below it. */
 		inline?: boolean
 		/**
+		 * The share of its row an inline rail takes, 0 to 1; `undefined` lets it take the room the
+		 * label leaves. Changed through {@link Slider.InlineShare}, which redraws the menu.
+		 */
+		inlineShare?: number
+		/**
 		 * Labelled marks under the rail: `true` spaces them over the range on a round stride, an
 		 * array marks those values; `undefined` for none. Changed through {@link Slider.Ticks},
 		 * which redraws the menu.
