@@ -268,6 +268,17 @@ declare namespace MenuSDK {
 		 */
 		public ProjectPoint(x: number, y: number, z: number, width: number, height: number, out: Float64Array, offset?: number): boolean
 		/**
+		 * Screen position of a point fixed to one of the model's bones, in stage pixels: `x, y, z` in
+		 * the bone's own space, all zero for the joint itself. It goes where the animation carries the
+		 * bone, unlike {@link ProjectPoint}'s. False when the model has no such bone or it has no
+		 * transform yet.
+		 * @example
+		 * if (scene.ProjectBone("head", 4, 0, 0, width, height, point)) {
+		 * 	standLabel(point[0], point[1])
+		 * }
+		 */
+		public ProjectBone(bone: string, x: number, y: number, z: number, width: number, height: number, out: Float64Array, offset?: number): boolean
+		/**
 		 * Screen position of a link's bones inside a stage of the given size, mirroring the scene's
 		 * orthographic camera. False when either bone has no transform yet.
 		 */
