@@ -13,18 +13,18 @@ interface CChams {
 	 */
 	CreateMaterial(name: string, kv3: string): number
 	/**
-	 * Declares style `style`: up to four materials drawn over a mesh in order, `visible` where the
-	 * entity stands in front of the world and `invisible` where it is behind it. A color list tints
-	 * the layer at the same place, an undefined entry taking the entity's color. `keepOriginal`
-	 * draws the entity's own material under the layers; `visiblePriorities` orders the visible
-	 * layers of every entity, lowest first; `visibleSceneCopy` flags those that refract the scene,
-	 * which then draw over a fresh copy of the frame. Call it when materials are built, not per frame.
+	 * Declares up to four layers per pass, `visible` in front of the world and `invisible` behind it.
+	 * Each layer inherits the entity's color unless its color list supplies one. `keepOriginal` draws
+	 * the model under the layers. With both lists empty, true preserves the original colors and false
+	 * applies the visible tint. `visiblePriorities` orders visible layers across entities, lowest first.
+	 * `visibleSceneCopy` and `invisibleSceneCopy` mark the layers that sample a fresh copy of the
+	 * frame in each pass.
 	 * @example
 	 * ChamsSDK.SetStyle(style, [flat], [flat], undefined, undefined, true)
 	 * @example
 	 * ChamsSDK.SetStyle(style, [glass], [], undefined, undefined, false, undefined, [true])
 	 */
-	SetStyle(style: number, visible: number[], invisible: number[], visibleColors?: Nullable<number>[], invisibleColors?: Nullable<number>[], keepOriginal?: boolean, visiblePriorities?: number[], visibleSceneCopy?: boolean[]): void
+	SetStyle(style: number, visible: number[], invisible: number[], visibleColors?: Nullable<number>[], invisibleColors?: Nullable<number>[], keepOriginal?: boolean, visiblePriorities?: number[], visibleSceneCopy?: boolean[], invisibleSceneCopy?: boolean[]): void
 	/**
 	 * Writes `value` into parameter `name` of a built material, a number to all four components. It
 	 * lands on the next frame. False when the material is not built yet or has no such parameter.

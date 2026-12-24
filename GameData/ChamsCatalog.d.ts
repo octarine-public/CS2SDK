@@ -54,9 +54,8 @@ interface ChamsLayerDef {
 	 */
 	depthOnly?: boolean
 	/**
-	 * Marks a layer whose shader refracts the scene behind it. A script that draws the style on an
-	 * entity flags it in `visibleSceneCopy` of `ChamsSDK.SetStyle` and keeps it out of the
-	 * through-wall layers, which get no copy of the frame to read.
+	 * Marks a layer that samples the scene. Pass this flag in the matching position of
+	 * `visibleSceneCopy` or `invisibleSceneCopy` when calling `ChamsSDK.SetStyle`.
 	 */
 	sceneCopy?: boolean
 }
@@ -74,7 +73,7 @@ interface ChamsLayerOptions {
 	 * A parameter it has no answer for keeps the value its layer declares.
 	 */
 	value?: (layerIndex: number, key: string) => Nullable<number>
-	/** Draw through walls: the depth test is switched off the way the layer's shader spells it. */
+	/** Builds the material for the occluded pass, where the renderer controls the depth test. */
 	throughWall?: boolean
 	/** Replaces the layer's own g_vColorTint, as [r, g, b, a] where 1 is the declared full value. */
 	tint?: readonly number[]
