@@ -9,9 +9,10 @@ declare namespace MenuSDK {
 		/**
 		 * Takes over the elements of a {@link Scroll}: `root` clips, `content` moves, `lead` and
 		 * `tail` stand in for hidden rows, `thumb` takes the pointer and `thumbFill` draws it. An edge
-		 * given no element, `fadeTop` or `fadeBottom`, does not fade.
+		 * given no element, `fadeTop` or `fadeBottom`, does not fade. `dissolve` names the edges the
+		 * content itself thins out at, in place of the scrims.
 		 */
-		constructor(root: HTMLElement, content: HTMLElement, lead: HTMLElement, tail: HTMLElement, thumb: HTMLElement, thumbFill: HTMLElement, fadeTop?: HTMLElement, fadeBottom?: HTMLElement)
+		constructor(root: HTMLElement, content: HTMLElement, lead: HTMLElement, tail: HTMLElement, thumb: HTMLElement, thumbFill: HTMLElement, fadeTop?: HTMLElement, fadeBottom?: HTMLElement, dissolve?: "both" | "top" | "bottom")
 		/** How far the content is scrolled, in screen pixels from the top; it moves while it glides. */
 		public get Offset(): number
 		/**
@@ -108,12 +109,14 @@ declare namespace MenuSDK {
 	 * A scroll area. `fade` names the surface the area lies on and turns the edge scrims on: a strip
 	 * of that colour over each edge the content runs past, so a cut row fades out instead of ending
 	 * on the border. `fadeEdges` keeps the scrim to one edge, for an area that a ruled bar already
-	 * ends on the other side.
+	 * ends on the other side. `dissolve` thins the content itself out at those edges instead: a scrim
+	 * over a glass surface can take only a little of its colour, and cut rows stay sharp through it.
 	 */
 	function Scroll(props: {
 		style?: RmlStyle
 		fade?: keyof IThemePalette
 		fadeEdges?: "both" | "top" | "bottom"
+		dissolve?: boolean
 		controller?: (controller: Nullable<ScrollController>) => void
 		rootRef?: (element: Nullable<HTMLElement>) => void
 		children?: React.ReactNode
