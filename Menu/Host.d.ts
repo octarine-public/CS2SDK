@@ -196,6 +196,11 @@ declare namespace MenuSDK {
 		 */
 		readonly entryPriorities?: () => Record<string, number>
 		/**
+		 * Whether the {@link Island} starts turned on, as it does when omitted. The user's own choice
+		 * under Settings > Island stands over it.
+		 */
+		readonly islandOn?: boolean
+		/**
 		 * The game as the client names it, `"dota2"`, `"cs2"` or `"deadlock"`, which the menu map
 		 * carries to the client. Without it the map names none and the client goes by its session.
 		 */
