@@ -67,6 +67,16 @@ declare namespace MenuSDK {
 		 */
 		AddSearchAliases(aliases: ReadonlyMap<string, readonly string[]>): void
 		/**
+		 * Adds groups of words that mean the same to the menu search: a query with one of them also
+		 * finds the entries named by the others, after those that hold the word itself. The menu has
+		 * groups of its own for the words any game shares.
+		 * @example
+		 * MenuSDK.Localization.AddSearchSynonyms([["creep", "крип", "миньон"]])
+		 */
+		AddSearchSynonyms(groups: readonly (readonly string[])[]): void
+		/** The other words of every {@link AddSearchSynonyms} group a word of a query belongs to. */
+		SearchSynonymsOf(word: string): readonly string[]
+		/**
 		 * Every text the menu search finds `name` by, each once: its English text, its translations
 		 * and the words {@link AddSearchAliases} gave it.
 		 */

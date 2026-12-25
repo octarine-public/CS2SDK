@@ -94,6 +94,7 @@ declare namespace MenuSDK {
 		readonly PanelTop: "menu/ui/panel-top.svg"
 		readonly Paragraph: "menu/ui/paragraph.svg"
 		readonly Pencil: "menu/ui/pencil.svg"
+		readonly Pin: "menu/ui/pin.svg"
 		readonly PillDash: "menu/ui/pill-dash.svg"
 		readonly PillOutline: "menu/ui/pill-outline.svg"
 		readonly Pause: "menu/ui/pause.svg"

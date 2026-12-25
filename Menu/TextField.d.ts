@@ -32,6 +32,8 @@ declare namespace MenuSDK {
 		/** The longest text the field takes: what is typed past it is cut and the field snaps back. */
 		maxLength?: number
 		autoFocus?: boolean
+		/** With `autoFocus`, selects the text the field starts with, so typing replaces it. */
+		autoSelect?: boolean
 		/**
 		 * Type overrides for the input itself, for a field that edits text shown in place - a name
 		 * that turns into its own rename field keeps its font, weight and colour.

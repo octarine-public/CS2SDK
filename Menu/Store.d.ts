@@ -25,6 +25,8 @@ declare namespace MenuSDK {
 		readonly entry?: KeybindEntry
 		/** The entry hotkey being rebound, so its own key does not count as taken. */
 		readonly hotkey?: EntryHotkey
+		/** Whether the capture confirms itself once a pressed key is let go, with no popup to do it. */
+		readonly immediate?: boolean
 		/** Receives the bind code when the capture is confirmed, 0 if it was reset; not on a cancel. */
 		readonly commit: (bind: number) => void
 	}
