@@ -3,11 +3,11 @@
 	"game": "cs2",
 	"dir": "CS2SDK",
 	"layers": {
-		"shared-sdk": "b3f7051",
-		"source2-sdk": "2dade12",
-		"menu-sdk": "ef076b9",
-		"cs2-sdk": "bd77dec"
+		"shared-sdk": "adc9b24",
+		"source2-sdk": "66a9f31",
+		"menu-sdk": "94607b5",
+		"cs2-sdk": "c052f33"
 	},
 	"files": 259,
-	"treeHash": "sha256:e97ddaef9b7b7a7dce4fa2d48d88c2bd54b0d83cdf1f6deae77a6ba94d634094"
+	"treeHash": "sha256:eccd8a5ea0e55fae42dff1b978a807f75810f1d579ed9943b0610491c0d49ac9"
 }

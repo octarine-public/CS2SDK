@@ -37,6 +37,20 @@ declare class CGameState {
 	 * ones otherwise.
 	 */
 	public IsInDraw: boolean
+	/**
+	 * Whether the scripts are behind and the tick being handled is old: its entity packet waited
+	 * longer than a tick for them, so the next one is there already. What only the newest state
+	 * matters for, such as a mark or a plan, can leave such a tick out; what follows the game tick
+	 * by tick must not. Never for more ticks in a row than the scripts are behind, four at 30 a
+	 * second, and only from `PreDataUpdate` to `PostDataUpdate`.
+	 */
+	public IsCatchingUp: boolean
+	/**
+	 * Seconds the last entity packet waited for the scripts when they are more than a tick behind,
+	 * and 0 otherwise. The state is that much older than the server's, so an order given by it acts
+	 * that much later: {@link IOLag} and {@link InputLag} count it.
+	 */
+	public TickAge: number
 	/** Whether the game's shop or buy menu is open. The game SDK keeps it. */
 	public IsShopOpen: boolean
 	/**
@@ -71,9 +85,9 @@ declare class CGameState {
 	 * connection.
 	 */
 	public GetPacketLoss(incoming: boolean): number
-	/** What {@link GetIOLag} answers for the latency of the moment. */
+	/** What {@link GetIOLag} answers for the latency of the moment and {@link TickAge}. */
 	public get IOLag(): number
-	/** What {@link GetInputLag} answers for the latency of the moment. */
+	/** What {@link GetInputLag} answers for the latency of the moment and {@link TickAge}. */
 	public get InputLag(): number
 	/** Whether a server has named a map: false while {@link MapName} is `"<empty>"`. */
 	public get IsConnected(): boolean

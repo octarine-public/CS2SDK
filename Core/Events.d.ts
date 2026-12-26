@@ -87,8 +87,9 @@ interface EventsMap {
 	 */
 	LocalTeamChanged: []
 	/**
-	 * The files of the map `ServerInfo` named are read, its entity lumps among them. Fires during
-	 * every `ServerInfo`, once `GameState.MapName` is set.
+	 * The files of the map `ServerInfo` named, `GameState.MapName`, are read, its entity lumps
+	 * among them. Fires for every `ServerInfo`: during it, or later where they are read off the
+	 * script thread, as in Deadlock on a map other than the last.
 	 */
 	MapDataLoaded: []
 	/**
@@ -109,7 +110,8 @@ interface EventsMap {
 	/**
 	 * The map layer `layerName` was shown (`state` true) or hidden: on `PostDataUpdate` when a
 	 * `WorldLayer`'s `WorldLayerVisible` changed, when a shown layer's entity is destroyed, and for
-	 * `world_layer_base`, shown after `MapDataLoaded` and hidden on a new connection.
+	 * `world_layer_base`, shown after `MapDataLoaded` and hidden on a new connection. In Deadlock
+	 * every layer already shown is reported again after `MapDataLoaded`.
 	 */
 	WorldLayerVisibilityChanged: [layerName: string, state: boolean]
 	/**
@@ -379,8 +381,7 @@ interface EventsMap {
 	/** The local player's team changed: `GameState.LocalTeam` already holds the new one. */
 	LocalTeamChanged: []
 	/**
-	 * Emitted on every `ServerInfo`, once the SDK has read the entity data of the map it names.
-	 * `GameState.MapName` is that map by then.
+	 * Emitted on every `ServerInfo`, once `GameState.MapName` is the map it names.
 	 */
 	MapDataLoaded: []
 	/**

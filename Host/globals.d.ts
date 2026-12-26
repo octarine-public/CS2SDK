@@ -91,6 +91,19 @@ declare function parseKV(
 ): RecursiveMap
 
 /**
+ * The KeyValues of the file at `path`, read and parsed off the script thread, keeping only the
+ * members named in `fields` at every level when given; an empty Map when it cannot be read.
+ * Undefined on a client whose core predates it.
+ */
+declare var parseKVAsync: Nullable<
+	(
+		path: string,
+		block?: string | number,
+		fields?: readonly string[]
+	) => Promise<RecursiveMap>
+>
+
+/**
  * The binary KeyValues (KV3 or VBKV) `data` starts with, or an empty Map when it starts with
  * neither. It takes a bare block, not a whole compiled resource as {@link parseKV} does. Binary
  * data in the result may be a view into `data` rather than a copy.
@@ -154,6 +167,14 @@ declare function fread(path: string, binary: true): Nullable<ArrayBuffer>
  * {@link fexists} finds it. Read as UTF-8 unless a UTF-16 byte order mark says otherwise.
  */
 declare function fread(path: string, binary: false): Nullable<string>
+/**
+ * {@link fread} off the script thread, so that a slow disk does not hold the scripts up.
+ * Undefined on a client whose core predates it.
+ */
+declare var freadAsync: Nullable<{
+	(path: string, binary: true): Promise<Nullable<ArrayBuffer>>
+	(path: string, binary: false): Promise<Nullable<string>>
+}>
 
 /**
  * Milliseconds on a monotonic clock, with a fractional part. It counts from an unspecified start,

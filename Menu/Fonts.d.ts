@@ -1,5 +1,18 @@
 // AUTO-GENERATED - do not edit.
 declare namespace MenuSDK {
+	/**
+	 * How far a face's lines and capitals reach, each as a share of the font size: what the `hhea`
+	 * table of its file says over the units of its em, or the `OS/2` table's typographic values when
+	 * the file asks for them (`USE_TYPO_METRICS`).
+	 */
+	interface FaceMetrics {
+		/** From the baseline up to the top of a line. */
+		readonly ascent: number
+		/** From the baseline down to the bottom of a line, as a positive number. */
+		readonly descent: number
+		/** From the baseline up to the top of a capital. */
+		readonly capHeight: number
+	}
 	/** One font file the menu ships, as {@link FontRegistry} lists it. */
 	interface FontVariant {
 		/** The family the face belongs to, by the name styles and the font picker use. */
@@ -18,6 +31,11 @@ declare namespace MenuSDK {
 		 * NotoEmoji's is, stays out of the font picker.
 		 */
 		readonly fallback: boolean
+		/**
+		 * What a label that centres its capitals goes by, so the font file is never read for it.
+		 * Omitted on a face whose text keeps the alignment the renderer gives it.
+		 */
+		readonly metrics?: FaceMetrics
 		/**
 		 * The language this face draws, by the name the menu's language list uses: while the menu is
 		 * in that language its text is set in this family, and the face is loaded only while the list

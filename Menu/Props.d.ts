@@ -11,8 +11,9 @@ declare namespace MenuSDK {
 	function applyProps(element: HTMLElement, props: HostProps): void
 	/**
 	 * Brings `element` from `prev` to `next` the way {@link applyProps} writes them, touching only
-	 * what differs: a prop that is gone is cleared, and of `style` only the keys that changed are
-	 * written.
+	 * what differs: a prop that is gone is cleared, of `style` only the keys that changed are
+	 * written, and a new handler takes the old one's place behind the listener the element already
+	 * has, which stays bound.
 	 */
 	function updateProps(element: HTMLElement, prev: HostProps, next: HostProps): void
 }

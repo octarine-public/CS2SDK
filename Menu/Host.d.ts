@@ -34,7 +34,7 @@ declare namespace MenuSDK {
 		readonly onTeardown?: (teardown: () => void) => void
 		/**
 		 * Hooks `handler` to the host's server info event. The menu lets go of what its logic rules
-		 * hold and rebuilds.
+		 * hold and draws again what the host now answers otherwise, such as a hero's picture.
 		 */
 		readonly onServerInfo?: (handler: () => void) => void
 		/**
