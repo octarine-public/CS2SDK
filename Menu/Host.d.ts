@@ -364,6 +364,11 @@ declare namespace MenuSDK {
 	function HideOverlay(key: string): void
 	/** Whether an overlay is shown under `key`. */
 	function IsOverlayOpen(key: string): boolean
+	/**
+	 * Whether an overlay besides the one under `key` is shown at `order` or above, popups and all
+	 * that covers more by default. Tooltips do not count.
+	 */
+	function IsOverlaid(key: string, order?: number): boolean
 	/** Whether an overlay other than a tooltip is shown: a popup, a modal or a drag shield. */
 	function HasInteractiveOverlays(): boolean
 	/**

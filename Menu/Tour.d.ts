@@ -15,6 +15,31 @@ declare namespace MenuSDK {
 	 */
 	function SetTourAnchor(key: TourAnchorKey, element: Nullable<HTMLElement>): void
 	/**
+	 * What a step asks the user to do, on a line of its own in the card. While the step shows, the part
+	 * of the menu it points at takes clicks as it does without the tour; the rest of it stays shut.
+	 */
+	interface TourTask {
+		/** The ask in a few words, in English and shown translated: `"Open any section"`. */
+		readonly text: string
+		/**
+		 * Called as the step is shown. What it returns is asked every frame until it answers `true`:
+		 * the line is then ticked off and the tour goes on by itself, once what the user opened over
+		 * it is closed.
+		 */
+		readonly watch: () => () => boolean
+		/** Leaves going on to the user even with the task done, for one they may want to repeat. */
+		readonly stay?: boolean
+	}
+	/** A second button on a step's card, which closes the tour and does something of its own. */
+	interface TourAction {
+		/** The button's text, in English and shown translated. */
+		readonly label: string
+		/** Runs once the tour is closed. */
+		readonly run: () => void
+		/** Asked as the card is drawn: `false` leaves the button out. */
+		readonly available?: () => boolean
+	}
+	/**
 	 * One step of a tour: what its card says and what it points at, which is a landmark of the window
 	 * (`target`), a row of the menu (`row`), a place on the screen (`spot`) or nothing, its card then
 	 * standing in the middle of the window. The texts are English and shown translated.
@@ -43,6 +68,13 @@ declare namespace MenuSDK {
 		 * own, a part of one.
 		 */
 		readonly spot?: () => Nullable<ScreenRect>
+		/**
+		 * What the user can try on the step; "Next" goes on without it. A step without one shows the
+		 * menu and lets no click through to it.
+		 */
+		readonly task?: TourTask
+		/** A button beside the main one. */
+		readonly action?: TourAction
 		/** The word on the card's main button in place of "Next". */
 		readonly nextLabel?: string
 		/** Runs as the step is shown, forwards or backwards. */
@@ -75,14 +107,15 @@ declare namespace MenuSDK {
 	 * element so the spotlight holds onto it through animations, layouts and
 	 * resizes, and keeps the step card beside the cutout. While the tour is
 	 * closed it opens the tour by itself on the first launch, once the intro
-	 * has finished.
+	 * has finished and outside a match, at the step the menu was closed on.
 	 */
 	function TickTour(now: number): void
 	/**
 	 * Opens the step-by-step menu tour: the window slides to the middle of the screen and dims, and a
 	 * card beside a cutout explains each step's live element, reached through the menu's own
-	 * navigation. With `tour`, a script's own tour is walked in the same look and keys, and the
-	 * window slides back once it closes. Nothing opens while a tour is showing or the window is closed.
+	 * navigation. With `tour`, a script's own tour is walked in the same look and keys. The window
+	 * slides back once the tour closes, unless the user has moved it. Nothing opens while a tour is
+	 * showing or the window is closed.
 	 *
 	 * @example
 	 * MenuSDK.OpenTour({
@@ -95,8 +128,8 @@ declare namespace MenuSDK {
 	 */
 	function OpenTour(tour?: TourScript): void
 	/**
-	 * Closes the tour. The menu's own is remembered as shown; a script's tour puts the window
-	 * back where it stood and runs its {@link TourScript.onClose}.
+	 * Closes the tour and slides the window back to where it stood. The menu's own tour is
+	 * remembered as shown; a script's runs its {@link TourScript.onClose}.
 	 */
 	function CloseTour(): void
 	/**

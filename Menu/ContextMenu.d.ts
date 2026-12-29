@@ -136,6 +136,8 @@ declare namespace MenuSDK {
 	 * or one with no rows.
 	 */
 	function OpenContextMenu(entry: Entry, x: number, y: number): void
+	/** Whether the menu a right click opens is on the screen. */
+	function IsContextMenuOpen(): boolean
 	/**
 	 * Closes the context menu, the hotkey, button and logic panels, and the side panel whose closer
 	 * {@link AttachContextFlyout} was handed.

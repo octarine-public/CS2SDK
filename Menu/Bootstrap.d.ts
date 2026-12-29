@@ -3,8 +3,8 @@ declare namespace MenuSDK {
 	/** Renders the menu window and its panels; nothing happens while they are mounted. */
 	function MountMenu(): void
 	/**
-	 * Unmounts the menu and mounts it again, an open confirmation dialog with it; nothing happens
-	 * while it is not mounted.
+	 * Unmounts the menu and mounts it again, an open tour and confirmation dialog with it; nothing
+	 * happens while it is not mounted.
 	 */
 	function RebuildMenu(): void
 	/**
