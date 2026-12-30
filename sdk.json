@@ -3,7 +3,7 @@
 	"game": "cs2",
 	"dir": "CS2SDK",
 	"layers": {
-		"shared-sdk": "cace783",
+		"shared-sdk": "bc6797a",
 		"source2-sdk": "514ba5d",
 		"menu-sdk": "1d0688f",
 		"cs2-sdk": "55b9bc4"
