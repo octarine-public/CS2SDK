@@ -6,8 +6,8 @@
 		"shared-sdk": "adc9b24",
 		"source2-sdk": "66a9f31",
 		"menu-sdk": "3889108",
-		"cs2-sdk": "4f32e0b"
+		"cs2-sdk": "e19dd83"
 	},
 	"files": 259,
-	"treeHash": "sha256:be5cc095b975cb921af53581506422e5feea99ecff8417b83e97162ff8ba922b"
+	"treeHash": "sha256:7d717697c6e100d0826e12c7089a30e5c793f3d56dcfd5d1a6285343c205ea86"
 }

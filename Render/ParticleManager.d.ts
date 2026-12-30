@@ -71,14 +71,22 @@ declare class ParticleManager {
 	/**
 	 * Spawns the particle at `path` in the world at `position` and destroys it `lifetimeSeconds`
 	 * of game time later; with 0 it stays until {@link DestroyAllParticles}. False, spawning
-	 * nothing, for a `null` path; true once the spawn is queued.
+	 * nothing, for a `null` path; true once the spawn is queued. `position` and `angles` are
+	 * copied, so both can be changed after the call.
 	 *
 	 * @param positionControlPoint the control point `position` is written to
 	 * @param controlPoints further control points to set, by index
+	 * @param angles what that point is turned to, in degrees: the axes the effect's own
+	 * directions are laid along. Left out, or on a client that cannot turn one, they are the
+	 * world's
+	 * @example
+	 * const sparks = "particles/ambient_fx/env_sparks_directional.vpcf"
+	 * const up = new QAngle(-90, 0, 0)
+	 * ParticleManager.SpawnParticleSystem(sparks, position, 2, 0, {}, up)
 	 */
 	public static SpawnParticleSystem(path: string | null, position: Vector3, lifetimeSeconds?: number, positionControlPoint?: number, controlPoints?: {
 		[index: number]: Vector3
-	}): boolean
+	}, angles?: QAngle): boolean
 	/**
 	 * Spawns a crackling lightning bolt between two points that keeps re-forking until
 	 * `duration` runs out.
