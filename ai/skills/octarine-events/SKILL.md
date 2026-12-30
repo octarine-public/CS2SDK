@@ -19,3 +19,13 @@ description: Use when subscribing to game events or deciding what runs per tick 
   check the class with `instanceof` and forget the entity when it is destroyed. For all entities of a
   class, `EntityManager.GetEntitiesByClass(Class)` already is that list.
 - Return early while `State.value` (and the feature's own switch) is off.
+
+# The game's own messages
+
+- `NetMessages.Send(type, fields)` sends the server one of the game's protobuf messages and
+  `NetMessages.on(type, handler)` hears one from it. Declare the type first, pasted as Valve's `.proto` has
+  it with every type it names above it: `SharedSDK.ParseProtobufDesc(text)`. The ids come from the game.
+- `GCMessages.Send(number, type, fields)` and `GCMessages.on(number, type, handler)` do the same
+  with the Game Coordinator, by the message's number in the game's enum. An answer is a message of its own.
+- Prefer the SDK's own call where there is one (orders, chat, console commands). Send on a change, never
+  every tick: past 64 messages at once or 32 a second `NetMessages.Send` answers `false`.

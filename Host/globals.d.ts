@@ -25,6 +25,19 @@ type ProtobufFieldType =
  */
 type RecursiveProtobuf = Map<string, ProtobufFieldType[] | ProtobufFieldType>
 /**
+ * A protobuf message to encode, its fields by name: a plain object, or a {@link RecursiveProtobuf}
+ * as a parse returns it. A field left out or `undefined` is not sent.
+ * @example
+ * const fields: ProtobufFields = { action: 1, position: { x: 10, y: 20 }, slots: [0, 3] }
+ */
+type ProtobufFields = RecursiveProtobuf | ProtobufObject
+/** One field value of {@link ProtobufFields}; a 64-bit integer may be a `number` too. */
+type ProtobufInput = string | number | bigint | boolean | Uint8Array | ProtobufFields
+/** The plain-object form of {@link ProtobufFields}: a repeated field holds an array. */
+interface ProtobufObject {
+	readonly [field: string]: Nullable<ProtobufInput | readonly ProtobufInput[]>
+}
+/**
  * A value in a {@link RecursiveMap}: a nested block, an array, binary data as `Uint8Array`, text,
  * a 64-bit integer as `bigint`, any other number as `number`, or a boolean.
  */

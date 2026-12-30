@@ -6,9 +6,11 @@ declare const Source2SDK: {
 	readonly CCameraManager: typeof CCameraManager
 	readonly CConVars: typeof CConVars
 	readonly CEntityManager: typeof CEntityManager
+	readonly CGCMessages: typeof CGCMessages
 	readonly CGameState: typeof CGameState
 	readonly CInputManager: typeof CInputManager
 	readonly CMainThread: typeof CMainThread
+	readonly CNetMessages: typeof CNetMessages
 	readonly CPanorama: typeof CPanorama
 	/**
 	 * World-to-screen projection through the engine's own view-projection matrix — the same one the

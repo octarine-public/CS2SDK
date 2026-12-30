@@ -137,6 +137,20 @@ declare const SharedSDK: {
 	}
 	/** The material file at `path` as a {@link CMaterial}. Throws when it yields no KV data. */
 	ParseMaterial(path: string): CMaterial
+	/**
+	 * Declares the protobuf messages and enums of `str`, the text of a `.proto`, under their names,
+	 * for every call that takes one; a name declared again is replaced. A type is written before the
+	 * ones that use it, and a nested one is named in full. Throws on a line it cannot read and on a
+	 * type not declared yet.
+	 * @example
+	 * SharedSDK.ParseProtobufDesc(`
+	 * message CMsgExample {
+	 * 	optional int32 slot = 1;
+	 * 	repeated .CMsgVector points = 2;
+	 * }
+	 * `)
+	 */
+	ParseProtobufDesc(str: string): void
 	readonly Polygon2D: typeof Polygon2D
 	readonly Polygon3D: typeof Polygon3D
 	/** Starts a synchronous profiling span and returns whether it must be ended. */

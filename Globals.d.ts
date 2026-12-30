@@ -11,6 +11,11 @@ declare const ChamsCatalog: CChamsCatalog
  * names.
  */
 declare const EntityManager: ICS2EntityManager
+/**
+ * The messages between the client and the Game Coordinator: any of them, by its number in
+ * `ECsgoGCMsg` and its protobuf type.
+ */
+declare const GCMessages: CGCMessages
 /** The game's own localization: the one {@link CGameLocalization}. */
 declare const GameLocalization: CGameLocalization
 /** The ItemDefinitionIndex of every grenade: decoy, flashbang, HE, incendiary, molotov, smoke. */
@@ -40,6 +45,8 @@ declare const InputManager: CInputManager
  * }
  */
 declare function IsVisibleByRay(start: Vector3, end: Vector3, fromEntityID: number, toEntityID: number, mask?: number): boolean
+/** The game's own messages between the client and the server, by the name of their type. */
+declare const NetMessages: CNetMessages
 /**
  * Traces a bullet of `weapon` from `start` to `end` through what stands between, against `target`
  * in the pose the server's lag compensation gives it for the shot of the command being built. Only
