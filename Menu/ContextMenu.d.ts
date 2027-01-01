@@ -27,7 +27,7 @@ declare namespace MenuSDK {
 	}
 	/**
 	 * One row of the context menu: an icon and a label. A click runs `run`, or opens a side panel
-	 * through `flyout`.
+	 * through `flyout`; a row with `items` opens a submenu.
 	 */
 	interface ContextMenuItem {
 		/** Path of the icon at the row's left. */
@@ -52,6 +52,12 @@ declare namespace MenuSDK {
 		 * pixels, as wide as the menu, to place the panel against.
 		 */
 		readonly flyout?: (anchor: ScreenRect) => void
+		/**
+		 * Rows of a submenu, for what is seldom needed: it opens beside the row once the cursor enters
+		 * it and closes when the cursor enters another row of the same menu. The row gets a chevron and
+		 * runs nothing itself, so `run` and `flyout` are ignored.
+		 */
+		readonly items?: readonly ContextMenuItem[]
 		/** Opens the `flyout` as soon as the cursor enters the row, unless `open` is set. */
 		readonly hover?: boolean
 		/** Whether the row's side panel is showing: the row keeps its hover fill while it is. */
