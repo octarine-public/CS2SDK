@@ -980,6 +980,8 @@ declare namespace MenuSDK {
 		hotkeysActive?: boolean
 		/** Whether this keybind is hidden from the hotkeys panel until the user changes its visibility. */
 		defaultHotkeysHidden: boolean
+		/** Whether {@link claimsKey} is on until the user changes it. */
+		defaultClaimsKey: boolean
 		/** Saved user preference to exclude this keybind from the hotkeys panel. */
 		hotkeysHidden?: boolean
 		/**
@@ -1009,8 +1011,9 @@ declare namespace MenuSDK {
 		 */
 		activatesInMenu: boolean
 		/**
-		 * Whether a press this bind answers is taken from the game. Off by default so the
-		 * menu action and the game's action can both respond to the same press.
+		 * Whether a press this bind answers is taken from the game. Off, as
+		 * {@link defaultClaimsKey} is unless the script says otherwise, the menu action and the
+		 * game's action both respond to the same press.
 		 */
 		claimsKey: boolean
 		/**

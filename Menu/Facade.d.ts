@@ -762,11 +762,9 @@ declare namespace MenuSDK {
 		public get ActivatesInMenu(): boolean
 		public set ActivatesInMenu(value: boolean)
 		/**
-		 * Whether a press this bind answers is taken from the game. Off by default; enable it
-		 * to reserve this key for the menu action. Saved with the bind.
-		 * @example
-		 * this.HoldKey = tree.AddKeybind("Hold Key", "F3")
-		 * this.HoldKey.ClaimsKey = true
+		 * Whether a press this bind answers is taken from the game, which then does not respond to it.
+		 * Saved with the bind, so the user's setting replaces one a script makes as it loads:
+		 * `defaultClaimsKey` of {@link Node.AddKeybind} declares what the bind starts with.
 		 */
 		public get ClaimsKey(): boolean
 		public set ClaimsKey(value: boolean)
@@ -1696,8 +1694,14 @@ declare namespace MenuSDK {
 		public AddDropdown(name: string, values: string[], defaultValue?: number, tooltip?: string, priority?: number): Dropdown
 		/** A multiselect offering `values`, the options named in `defaultValue` ticked at first. */
 		public AddMultiSelect(name: string, values: string[], defaultValue?: string[], tooltip?: string, priority?: number): MultiSelect
-		/** Adds a keybind, optionally hidden from Hotkeys by default; users can change its visibility in the context menu. */
-		public AddKeybind(name: string, defaultKey?: string, tooltip?: string, priority?: number, defaultHotkeysHidden?: boolean): Keybind
+		/**
+		 * Adds a keybind. `defaultHotkeysHidden` leaves it out of the hotkeys panel and
+		 * `defaultClaimsKey` takes its presses from the game, both until the user changes them in the
+		 * bind's context menu.
+		 * @example
+		 * tree.AddKeybind("Enemy 1", "Alt + F1", "", 0, false, true)
+		 */
+		public AddKeybind(name: string, defaultKey?: string, tooltip?: string, priority?: number, defaultHotkeysHidden?: boolean, defaultClaimsKey?: boolean): Keybind
 		/**
 		 * Adds a styled action button. Set `IconPath` on the returned handle to prepend a glyph.
 		 * @example
