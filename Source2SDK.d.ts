@@ -6,6 +6,7 @@ declare const Source2SDK: {
 	readonly CCameraManager: typeof CCameraManager
 	readonly CConVars: typeof CConVars
 	readonly CEntityManager: typeof CEntityManager
+	readonly CFileSystem: typeof CFileSystem
 	readonly CGCMessages: typeof CGCMessages
 	readonly CGameState: typeof CGameState
 	readonly CInputManager: typeof CInputManager
@@ -34,6 +35,7 @@ declare const Source2SDK: {
 	/** The game's entities. */
 	readonly EntityManager: CEntityManager<INativeEntity>
 	readonly Events: typeof Events
+	readonly FileSystemSDK: typeof FileSystemSDK
 	/** The current map key, qualified as workshop/id/name if the addon contains this map. */
 	GetCurrentMapKey(): string
 	/**
